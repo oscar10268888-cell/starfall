@@ -62,7 +62,6 @@
     overflow: hidden;
   }
 
-  /* 裝飾性燙金邊角 */
   .screen {
     position: absolute;
     inset: 0;
@@ -70,11 +69,8 @@
     flex-direction: column;
     overflow: hidden;
   }
-  .screen.active {
-    display: flex;
-  }
+  .screen.active { display: flex; }
 
-  /* 通用燙金按鈕 */
   .btn-gold {
     background: linear-gradient(180deg, #e5be6b 0%, #b58435 100%);
     color: #160e05;
@@ -169,10 +165,7 @@
     width: 100%;
     max-width: 100%;
   }
-  .name-row > button {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
+  .name-row > button { flex-shrink: 0; white-space: nowrap; }
   .input-gold {
     flex: 1 1 0%;
     min-width: 0;
@@ -229,18 +222,10 @@
     gap: 8px;
     margin-top: auto;
   }
-  .home-footer-row button {
-    flex: 1;
-    padding: 9px;
-    font-size: 12px;
-  }
+  .home-footer-row button { flex: 1; padding: 9px; font-size: 12px; }
 
   /* ============ ONLINE LOBBY SCREEN ============ */
-  #screen-online {
-    padding: 14px;
-    gap: 10px;
-    overflow-y: auto;
-  }
+  #screen-online { padding: 14px; gap: 10px; overflow-y: auto; }
   .online-header {
     display: flex;
     align-items: center;
@@ -248,12 +233,7 @@
     padding-bottom: 6px;
     border-bottom: 1px solid rgba(200,157,76,0.3);
   }
-  .online-header h2 {
-    margin: 0;
-    font-size: 17px;
-    color: var(--gold-bright);
-    letter-spacing: 0.08em;
-  }
+  .online-header h2 { margin: 0; font-size: 17px; color: var(--gold-bright); letter-spacing: 0.08em; }
 
   .tabs {
     display: grid;
@@ -279,15 +259,10 @@
     background: linear-gradient(180deg, #d8b263 0%, #9f7228 100%);
     color: #160e05;
   }
-
   .tab-pane { display: none; flex-direction: column; gap: 10px; }
   .tab-pane.active { display: flex; }
 
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
     padding: 6px 10px;
     border-radius: 999px;
@@ -321,13 +296,7 @@
     letter-spacing: 0.22em;
     color: var(--gold-bright);
   }
-  .member-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 170px;
-    overflow-y: auto;
-  }
+  .member-list { display: flex; flex-direction: column; gap: 6px; max-height: 170px; overflow-y: auto; }
   .member-item {
     display: flex;
     align-items: center;
@@ -357,28 +326,13 @@
     flex-direction: column;
     gap: 4px;
   }
-  .quick-chat-row {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-  .quick-chat-row button {
-    font-size: 11px;
-    padding: 4px 8px;
-  }
+  .quick-chat-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .quick-chat-row button { font-size: 11px; padding: 4px 8px; }
 
   /* ============ GAME SCREEN ============ */
-  #screen-game {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    overflow: hidden;
-  }
-  #screen-game.active {
-    display: flex;
-  }
+  #screen-game { display: none; flex-direction: column; height: 100%; overflow: hidden; }
+  #screen-game.active { display: flex; }
 
-  /* 頂部精簡功能列（移除常駐狀態欄，保留狀態與選單按鈕） */
   .game-topbar {
     flex-shrink: 0;
     display: flex;
@@ -410,18 +364,9 @@
     border: 1px solid rgba(244,211,140,0.4);
     color: #ffd8a8;
   }
-  .topbar-actions {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .topbar-actions button {
-    padding: 5px 10px;
-    font-size: 12px;
-    border-radius: 8px;
-  }
+  .topbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .topbar-actions button { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
 
-  /* 中央戰場舞台 */
   .arena-stage {
     flex: 1 1 auto;
     min-height: 0;
@@ -433,8 +378,7 @@
     padding: 6px 8px 8px;
     gap: 6px;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 48%, rgba(200,157,76,0.14) 0%, rgba(12,8,18,0) 60%);
+    background: radial-gradient(circle at 50% 48%, rgba(200,157,76,0.14) 0%, rgba(12,8,18,0) 60%);
   }
 
   .arena-phase-banner {
@@ -449,7 +393,6 @@
     white-space: nowrap;
   }
 
-  /* 改為單行橫向滑動：最多 8 人混戰也固定只佔一排高度，絕不遮擋 */
   .target-selector-bar {
     flex-shrink: 0;
     width: 100%;
@@ -464,9 +407,7 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
-  .target-selector-bar::-webkit-scrollbar {
-    display: none;
-  }
+  .target-selector-bar::-webkit-scrollbar { display: none; }
   .target-chip {
     flex: 0 0 auto;
     white-space: nowrap;
@@ -484,13 +425,8 @@
     background: rgba(200,157,76,0.22);
     box-shadow: 0 0 8px rgba(244,211,140,0.35);
   }
-  .target-chip.dead {
-    opacity: 0.35;
-    text-decoration: line-through;
-    pointer-events: none;
-  }
+  .target-chip.dead { opacity: 0.35; text-decoration: line-through; pointer-events: none; }
 
-  /* 舞台中央：攻擊卡 & 防具疊加槽 */
   .clash-row {
     flex: 1 1 auto;
     min-height: 0;
@@ -500,18 +436,8 @@
     justify-content: center;
     gap: 14px;
   }
-
-  .slot-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-  }
-  .slot-label {
-    font-size: 10px;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-  }
+  .slot-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .slot-label { font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; }
 
   .stage-card-slot {
     position: relative;
@@ -528,7 +454,6 @@
     overflow: visible;
   }
 
-  /* 舞台卡牌本體（用於攻擊與防具疊加） */
   .tarot-stage-card {
     position: absolute;
     inset: 0;
@@ -571,16 +496,22 @@
   }
 
   .arena-log-toast {
-    margin-top: 10px;
+    margin-top: 6px;
     font-size: 12px;
     color: var(--gold-bright);
     text-align: center;
-    padding: 4px 12px;
-    background: rgba(12,8,18,0.82);
-    border: 1px solid rgba(200,157,76,0.3);
+    padding: 5px 12px;
+    background: rgba(12,8,18,0.88);
+    border: 1px solid rgba(200,157,76,0.35);
     border-radius: 8px;
     max-width: 96%;
-    min-height: 24px;
+    min-height: 26px;
+    line-height: 1.35;
+  }
+  .arena-log-toast.warn {
+    border-color: #ff785a;
+    color: #ffd3c4;
+    background: rgba(65,18,22,0.92);
   }
 
   .vs-sigil {
@@ -609,16 +540,8 @@
     font-size: 11px;
     color: var(--text-muted);
   }
-  .pager-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .pager-btn {
-    padding: 2px 8px;
-    font-size: 11px;
-    border-radius: 6px;
-  }
+  .pager-controls { display: flex; align-items: center; gap: 6px; }
+  .pager-btn { padding: 2px 8px; font-size: 11px; border-radius: 6px; }
 
   .hand-grid {
     display: grid;
@@ -650,9 +573,7 @@
     transform: translateY(-2px);
     background: linear-gradient(165deg, #35254d 0%, #1a1228 100%);
   }
-  .card-tile.disabled {
-    opacity: 0.36;
-  }
+  .card-tile.disabled { opacity: 0.36; cursor: not-allowed; }
   .card-tile.empty {
     border-style: dashed;
     border-color: rgba(200,157,76,0.16);
@@ -690,7 +611,6 @@
     line-height: 1.1;
     z-index: 2;
   }
-  /* 六大卡牌類型背景色調 */
   .card-tile.cat-weapon {
     background: linear-gradient(165deg, #4b1d28 0%, #241016 55%, #18131a 100%);
     border-color: rgba(224,96,112,0.58);
@@ -715,40 +635,7 @@
     background: linear-gradient(165deg, #541643 0%, #290b24 55%, #140514 100%);
     border-color: rgba(235,96,192,0.62);
   }
-  .card-icon {
-    font-size: 21px;
-    line-height: 1.05;
-    margin-top: 11px;
-  }
-  .card-name {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--text-main);
-    line-height: 1.15;
-    max-width: 100%;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .card-stat {
-    font-size: 9px;
-    font-weight: 900;
-    background: rgba(0,0,0,0.58);
-    padding: 1px 5px;
-    border-radius: 4px;
-    white-space: nowrap;
-    border: 1px solid rgba(255,255,255,0.08);
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .card-icon {
-    font-size: 28px;
-    line-height: 1.1;
-    margin-top: 14px;
-    margin-bottom: 4px;
-  }
+  .card-icon { font-size: 28px; line-height: 1.1; margin-top: 14px; margin-bottom: 4px; }
   .card-stat {
     font-size: 9px;
     font-weight: 900;
@@ -762,7 +649,6 @@
     text-overflow: ellipsis;
   }
 
-  /* 鎖定在最底端的確認出牌與祈禱按鈕 */
   .action-bar {
     flex-shrink: 0;
     display: grid;
@@ -772,10 +658,7 @@
     background: #09060f;
     border-top: 1px solid rgba(200,157,76,0.28);
   }
-  .action-bar button {
-    height: 44px;
-    font-size: 14px;
-  }
+  .action-bar button { height: 44px; font-size: 14px; }
 
   /* ============ MODALS ============ */
   .modal-backdrop {
@@ -793,7 +676,7 @@
 
   .modal-box {
     width: 100%;
-    max-height: 82%;
+    max-height: 84%;
     background: linear-gradient(180deg, #1b1427 0%, #100b18 100%);
     border: 1.5px solid var(--gold-mid);
     border-radius: 16px;
@@ -811,11 +694,7 @@
     border-bottom: 1px solid rgba(200,157,76,0.3);
     padding-bottom: 8px;
   }
-  .modal-header h3 {
-    margin: 0;
-    font-size: 16px;
-    color: var(--gold-bright);
-  }
+  .modal-header h3 { margin: 0; font-size: 16px; color: var(--gold-bright); }
   .modal-close {
     background: transparent;
     border: 1px solid rgba(200,157,76,0.5);
@@ -826,13 +705,7 @@
     cursor: pointer;
     font-weight: 900;
   }
-  .modal-body {
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-size: 13px;
-  }
+  .modal-body { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 
   .player-status-card {
     background: rgba(255,255,255,0.03);
@@ -844,13 +717,7 @@
     gap: 4px;
   }
   .player-status-card.dead { opacity: 0.45; }
-  .bar-bg {
-    height: 7px;
-    background: #0a0710;
-    border-radius: 999px;
-    overflow: hidden;
-    flex: 1;
-  }
+  .bar-bg { height: 7px; background: #0a0710; border-radius: 999px; overflow: hidden; flex: 1; }
   .bar-hp { height: 100%; background: linear-gradient(90deg, #b8323f, #e86b73); }
   .bar-mp { height: 100%; background: linear-gradient(90deg, #2e6ca1, #67b2e8); }
 
@@ -862,6 +729,14 @@
     line-height: 1.4;
   }
 
+  .codex-filter-bar {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 0 6px;
+  }
+  .codex-filter-bar::-webkit-scrollbar { display: none; }
   .codex-item {
     display: flex;
     gap: 10px;
@@ -872,17 +747,23 @@
     background: rgba(255,255,255,0.02);
   }
 
-  .menu-btn-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .rule-section {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,157,76,0.22);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 12px;
+    line-height: 1.6;
   }
-  .menu-btn-list button {
-    padding: 11px;
-    font-size: 14px;
+  .rule-section h4 {
+    margin: 0 0 4px;
+    color: var(--gold-bright);
+    font-size: 13px;
   }
 
-  /* 輕量通知 Toast */
+  .menu-btn-list { display: flex; flex-direction: column; gap: 8px; }
+  .menu-btn-list button { padding: 11px; font-size: 14px; }
+
   #toast {
     position: absolute;
     bottom: 64px;
@@ -945,7 +826,6 @@
           <span>陣營殲滅</span>
         </button>
       </div>
-      <!-- 神界混戰人數選擇器（2～8人） -->
       <div id="start-ffa-count-bar" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:rgba(20,14,29,0.9);border:1px solid rgba(244,211,140,0.45);flex-direction:column;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
           <span style="color:var(--gold-bright);font-weight:700;">👥 選擇混戰人數（2～8人）</span>
@@ -969,7 +849,7 @@
     </button>
 
     <div class="home-footer-row">
-      <button id="btn-home-codex" class="btn-dark">📜 塔羅圖鑑 (36)</button>
+      <button id="btn-home-codex" class="btn-dark">📜 塔羅圖鑑 (72)</button>
       <button id="btn-home-sound" class="btn-dark">🔊 音效：開</button>
       <button id="btn-home-fullscreen" class="btn-dark">⛶ 全螢幕</button>
     </div>
@@ -989,7 +869,6 @@
       <button class="tab-btn" data-tab="match">隨機配對</button>
     </div>
 
-    <!-- 建立房間 -->
     <div id="tab-create" class="tab-pane active">
       <div class="panel">
         <div class="panel-title"><span>對戰模式</span></div>
@@ -999,7 +878,6 @@
           <button class="chip" data-omode="2v2">2v2</button>
           <button class="chip" data-omode="3v3">3v3</button>
         </div>
-        <!-- 線上建立房間：混戰人數下拉選單 -->
         <div id="online-ffa-select-wrap" style="display:none;margin-top:8px;align-items:center;justify-content:space-between;gap:8px;">
           <label for="online-ffa-select" style="font-size:12px;color:var(--gold-bright);">混戰人數（2～8人）：</label>
           <select id="online-ffa-select" class="input-gold" style="flex:0 0 110px;padding:6px 8px;font-size:13px;">
@@ -1019,11 +897,9 @@
           <button class="chip" data-otimer="0">不限時</button>
         </div>
       </div>
-
       <button id="btn-create-room" class="btn-gold" style="padding:11px;font-size:14px;">✨ 產生房號並建立房間</button>
     </div>
 
-    <!-- 加入房間 -->
     <div id="tab-join" class="tab-pane">
       <div class="panel">
         <div class="panel-title"><span>輸入 6 位數房間代碼</span></div>
@@ -1035,7 +911,6 @@
       <button id="btn-join-room" class="btn-gold" style="padding:11px;font-size:14px;">🚪 連線加入房間</button>
     </div>
 
-    <!-- 隨機配對 -->
     <div id="tab-match" class="tab-pane">
       <div class="panel" style="text-align:center;padding:18px 12px;">
         <div style="font-size:28px;margin-bottom:6px;">🔮</div>
@@ -1062,7 +937,6 @@
       </div>
     </div>
 
-    <!-- 房間大廳（連線後顯示） -->
     <div id="lobby-panel" class="panel" style="display:none;flex-direction:column;gap:8px;">
       <div class="panel-title">
         <span>🏰 房間大廳 (<span id="lobby-mode-label">1v1</span>)</span>
@@ -1078,9 +952,7 @@
           <button id="btn-copy-link" class="btn-dark" style="padding:5px 10px;font-size:11px;display:none;">複製邀請連結</button>
         </div>
       </div>
-
       <div class="member-list" id="lobby-member-list"></div>
-
       <div class="chat-log" id="lobby-chat-log"></div>
       <div class="quick-chat-row">
         <button class="btn-dark qchat" data-msg="大家好！準備開戰！">準備開戰</button>
@@ -1088,7 +960,6 @@
         <button class="btn-dark qchat" data-msg="這把我要贏了！">我要贏了</button>
         <button class="btn-dark qchat" data-msg="手下留情🙏">手下留情</button>
       </div>
-
       <button id="btn-start-online-game" class="btn-gold" style="padding:12px;font-size:14px;">
         ⚔ 開始諸神對決（空位自動補 AI）
       </button>
@@ -1097,7 +968,6 @@
 
   <!-- ================= 對戰主畫面 ================= -->
   <section id="screen-game" class="screen">
-    <!-- 頂部精簡功能列 -->
     <div class="game-topbar">
       <div class="turn-pill">
         <span id="turn-indicator">第 1 回合</span>
@@ -1110,7 +980,6 @@
       </div>
     </div>
 
-    <!-- 中央戰場舞台 -->
     <div class="arena-stage">
       <div id="phase-banner" class="arena-phase-banner">等待行動</div>
       <div id="target-selector" class="target-selector-bar"></div>
@@ -1130,7 +999,6 @@
       <div id="arena-log-toast" class="arena-log-toast">選擇卡牌後點擊「確認出牌」</div>
     </div>
 
-    <!-- 手牌區（4×2 緊貼網格 + 分頁） -->
     <div class="hand-section">
       <div class="hand-meta">
         <span id="hand-count-label">手牌 0 / 24</span>
@@ -1143,7 +1011,6 @@
       <div id="hand-grid" class="hand-grid"></div>
     </div>
 
-    <!-- 鎖定底部按鈕列 -->
     <div class="action-bar">
       <button id="btn-confirm-play" class="btn-gold">確認出牌</button>
       <button id="btn-pray" class="btn-dark">🙏 祈禱 (+2MP/抽1)</button>
@@ -1184,11 +1051,44 @@
             <option value="3v3">3v3 六神組隊</option>
           </select>
         </div>
+        <button id="btn-menu-rules" class="btn-dark">📖 遊戲規則</button>
         <button id="btn-menu-log" class="btn-dark">📜 查看戰報紀錄</button>
-        <button id="btn-menu-codex" class="btn-dark">🃏 塔羅卡牌圖鑑 (36)</button>
+        <button id="btn-menu-codex" class="btn-dark">🃏 塔羅卡牌圖鑑 (72)</button>
         <button id="btn-menu-sound" class="btn-dark">🔊 音效：開</button>
         <button id="btn-menu-restart" class="btn-dark">🔄 重新開局</button>
         <button id="btn-menu-home" class="btn-gold">🏠 返回主頁</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 遊戲規則視窗 ================= -->
+  <div id="modal-rules" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📖 遊戲規則</h3>
+        <button class="modal-close" data-close="modal-rules">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="rule-section">
+          <h4>🔄 基本回合與手牌規則</h4>
+          • 輪到你時可打出 <b>1 張武器、道具、奇蹟或災厄</b>（MP 需足夠），不能主動打出防具。<br>
+          • 遭到攻擊時進入<b>防禦階段</b>，只能選取<b>防具牌</b>（可多件疊加），或點擊「放棄防禦」。<br>
+          • 每回合結束後，會依本回合使用張數自動補牌（上限 24 張）。
+        </div>
+        <div class="rule-section">
+          <h4>⚖️ 元素屬性相剋（五行 + 光暗）</h4>
+          • <b>五行相剋</b>：木剋土、土剋水、水剋火、火剋金（無屬性）、金（無）剋木。<br>
+          • <b>暗屬性</b>：可以被<b>所有屬性</b>的防具正常防禦；但暗屬性武器若觸發即死將直接殞落！<br>
+          • <b>光屬性</b>：<b>無法被任何屬性</b>的防具防禦（防具防禦值將被光屬性無視，僅<b>神界墨筆</b>可抹除屬性）。
+        </div>
+        <div class="rule-section">
+          <h4>✨ 特殊防具與神器效果</h4>
+          • <b>神界墨筆 (A23 / M09)</b>：最高優先級！自動排第一位浮現，消除攻擊屬性與即死／貫穿。<br>
+          • <b>反射神器 (陰陽鏡 / 玄光魔鏡)</b>：將本次攻擊的<b>武器使用者變為自己並反彈給攻擊者</b>，對方<b>仍可進行防禦（甚至再反射）</b>！<br>
+          • <b>亂彈神器 (S08 八咫神鏡)</b>：將本次攻擊的<b>武器使用者變為自己並隨機反彈給場上任一存活神明</b>（含自己），被指到的人<b>仍可進行防禦</b>！<br>
+          • <b>吸收神器 (A18 九蓮寶塔)</b>：完全吸收敵方任何攻擊傷害與屬性，轉化為強力武器收回手牌（<b>防禦後不抽牌</b>）！<br>
+          • <b>光屬性防具 / 太陽護身</b>：可免疫暗屬性攻擊觸發的即死效果並淨化異常狀態。
+        </div>
       </div>
     </div>
   </div>
@@ -1208,9 +1108,10 @@
   <div id="modal-codex" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🃏 塔羅卡牌圖鑑 (36張)</h3>
+        <h3>🃏 塔羅卡牌圖鑑 <span id="codex-count-label" style="font-size:12px;color:var(--text-muted);">(72)</span></h3>
         <button class="modal-close" data-close="modal-codex">×</button>
       </div>
+      <div id="codex-filter-bar" class="codex-filter-bar"></div>
       <div id="codex-list-body" class="modal-body"></div>
     </div>
   </div>
@@ -1287,7 +1188,7 @@
   };
 
   /* =========================================================
-   * 2. 36 張精選代表性卡牌資料庫
+   * 2. 72 張完整塔羅神界卡牌資料庫
    * ========================================================= */
   const ELEM_META = {
     none: { label: "無", icon: "✦", color: "#d6c5a3" },
@@ -1300,41 +1201,64 @@
   };
 
   const CARD_DB = [
-    // 武器 (12)
+    // 武器 (20)
     { id: "W01", name: "鐵劍", type: "attack", elem: "none", power: 4, mp: 0, icon: "⚔️", desc: "基礎物理攻擊，造成 4 點傷害。" },
     { id: "W02", name: "焰火魔劍", type: "attack", elem: "fire", power: 6, mp: 0, icon: "🗡️", desc: "火屬性攻擊，造成 6 點傷害。" },
     { id: "W03", name: "冰霜長槍", type: "attack", elem: "water", power: 6, mp: 0, icon: "🔱", desc: "水屬性攻擊，造成 6 點傷害。" },
     { id: "W04", name: "翡翠藤弓", type: "attack", elem: "wood", power: 6, mp: 0, icon: "🏹", desc: "木屬性攻擊，造成 6 點傷害。" },
     { id: "W05", name: "厚土戰斧", type: "attack", elem: "earth", power: 6, mp: 0, icon: "🪓", desc: "土屬性攻擊，造成 6 點傷害。" },
-    { id: "W06", name: "太陽聖槍", type: "attack", elem: "light", power: 7, mp: 1, icon: "🌟", pierce: true, desc: "光屬性貫穿攻擊，無視 2 點防禦並造成 7 點傷害。" },
-    { id: "W07", name: "深淵鐮刀", type: "attack", elem: "dark", power: 5, mp: 2, icon: "⚰️", instakill: 0.22, desc: "暗屬性攻擊，22% 機率直接即死（未即死仍造成 5 點傷害）。" },
+    { id: "W06", name: "太陽聖槍", type: "attack", elem: "light", power: 7, mp: 1, icon: "🌟", pierce: true, desc: "光屬性貫穿攻擊（無視一般防具防禦），造成 7 點傷害。" },
+    { id: "W07", name: "深淵鐮刀", type: "attack", elem: "dark", power: 5, mp: 2, icon: "⚰️", instakill: 0.22, desc: "暗屬性攻擊，22% 機率觸發即死！" },
     { id: "W08", name: "烈焰重鎚", type: "attack", elem: "fire", power: 9, mp: 1, icon: "🔨", desc: "強力火屬性攻擊，造成 9 點傷害。" },
     { id: "W09", name: "潮汐三叉戟", type: "attack", elem: "water", power: 8, mp: 1, icon: "🌊", desc: "水屬性攻擊，造成 8 點傷害。" },
-    { id: "W10", name: "聖光審判劍", type: "attack", elem: "light", power: 10, mp: 2, icon: "⚡", pierce: true, desc: "高階光屬性貫穿攻擊，無視 2 點防禦。" },
-    { id: "W11", name: "冥界喪鐘", type: "attack", elem: "dark", power: 6, mp: 3, icon: "🔔", instakill: 0.35, desc: "暗屬性奇蹟兵器，35% 機率即死。" },
+    { id: "W10", name: "聖光審判劍", type: "attack", elem: "light", power: 10, mp: 2, icon: "⚡", pierce: true, desc: "高階光屬性貫穿攻擊（無視防具）。" },
+    { id: "W11", name: "冥界喪鐘", type: "attack", elem: "dark", power: 6, mp: 3, icon: "🔔", instakill: 0.35, desc: "暗屬性奇蹟兵器，35% 機率即死！" },
     { id: "W12", name: "星辰巨斧", type: "attack", elem: "none", power: 11, mp: 2, icon: "💫", desc: "無屬性重擊，造成 11 點高額傷害。" },
+    { id: "W13", name: "熾炎長矛", type: "attack", elem: "fire", power: 8, mp: 1, icon: "🔥", desc: "高溫火屬性長矛，造成 8 點傷害。" },
+    { id: "W14", name: "貫穿長槍", type: "attack", elem: "none", power: 7, mp: 2, icon: "📌", pierce: true, desc: "【貫穿】無視防具 2 點防禦的銳利長槍。" },
+    { id: "W15", name: "世界樹之杖", type: "attack", elem: "wood", power: 8, mp: 1, icon: "🌳", desc: "木屬性魔杖，造成 8 點傷害。" },
+    { id: "W16", name: "地震巨棒", type: "attack", elem: "earth", power: 10, mp: 2, icon: "⛰️", desc: "土屬性重擊，造成 10 點傷害。" },
+    { id: "W17", name: "霜雪雙刃", type: "attack", elem: "water", power: 9, mp: 2, icon: "❄️", desc: "水屬性急凍雙刀，造成 9 點傷害。" },
+    { id: "W18", name: "劇毒魔刃", type: "attack", elem: "wood", power: 6, mp: 2, poison: 2, icon: "🧪", desc: "造成 6 點傷害並附加 2 層中毒。" },
+    { id: "W19", name: "曙光魔弓", type: "attack", elem: "light", power: 8, mp: 2, icon: "✨", desc: "光屬性神弓（無視防具），造成 8 點傷害。" },
+    { id: "W20", name: "混沌魔眼", type: "attack", elem: "dark", power: 9, mp: 3, instakill: 0.4, icon: "👁️", desc: "暗屬性終極凝視，40% 機率即死！" },
 
-    // 防具 (10)
+    // 防具 (19)
     { id: "A01", name: "木盾", type: "defense", elem: "none", def: 4, mp: 0, icon: "🛡️", desc: "無屬性防具，格擋 4 點傷害。" },
     { id: "A02", name: "炎紋甲", type: "defense", elem: "fire", def: 6, mp: 0, icon: "🦺", desc: "火屬性防具，格擋 6 點傷害。" },
     { id: "A03", name: "水靈披風", type: "defense", elem: "water", def: 6, mp: 0, icon: "🧣", desc: "水屬性防具，格擋 6 點傷害。" },
     { id: "A04", name: "森羅葉盾", type: "defense", elem: "wood", def: 6, mp: 0, icon: "🍃", desc: "木屬性防具，格擋 6 點傷害。" },
     { id: "A05", name: "岩魂重甲", type: "defense", elem: "earth", def: 7, mp: 0, icon: "🧱", desc: "土屬性防具，格擋 7 點傷害。" },
-    { id: "A06", name: "聖輝圓盾", type: "defense", elem: "light", def: 7, mp: 0, icon: "🔆", desc: "光屬性防具，格擋 7 點傷害並防禦暗即死。" },
+    { id: "A06", name: "聖輝圓盾", type: "defense", elem: "light", def: 7, mp: 0, icon: "🔆", desc: "光屬性防具，格擋 7 點傷害並免暗即死。" },
     { id: "A07", name: "幽影斗篷", type: "defense", elem: "dark", def: 6, mp: 0, icon: "🦇", desc: "暗屬性防具，格擋 6 點傷害。" },
     { id: "A08", name: "玄武巨盾", type: "defense", elem: "earth", def: 10, mp: 0, icon: "🐢", desc: "強力土屬性防具，格擋 10 點傷害。" },
-    { id: "A09", name: "熾天使翼", type: "defense", elem: "light", def: 9, mp: 0, icon: "🪽", desc: "高階光屬性防具，格擋 9 點傷害。" },
+    { id: "A09", name: "熾天使翼", type: "defense", elem: "light", def: 9, mp: 0, icon: "🪽", desc: "高階光屬性防具，格擋 9 點並免暗即死。" },
     { id: "A10", name: "龍鱗胸甲", type: "defense", elem: "fire", def: 10, mp: 0, icon: "🐉", desc: "高階火屬性防具，格擋 10 點傷害。" },
+    { id: "A11", name: "翡翠藤盾", type: "defense", elem: "wood", def: 8, mp: 0, icon: "🌿", desc: "高階木屬性防具，格擋 8 點傷害。" },
+    { id: "A12", name: "玄冰鎧", type: "defense", elem: "water", def: 9, mp: 0, icon: "🧊", desc: "高階水屬性防具，格擋 9 點傷害。" },
+    { id: "A13", name: "聖潔禮服", type: "defense", elem: "light", def: 7, mp: 0, purify: true, icon: "👗", desc: "光屬性禮服，淨化異常並免暗即死。" },
+    { id: "A14", name: "永夜護盾", type: "defense", elem: "dark", def: 9, mp: 0, icon: "🌑", desc: "高階暗屬性防具，格擋 9 點傷害。" },
+    { id: "A15", name: "蓮華衣", type: "defense", elem: "wood", def: 6, mp: 0, lotus: true, icon: "🪷", desc: "格擋 6 點傷害，並回復 2 點 MP。" },
+    { id: "A16", name: "大地之壁", type: "defense", elem: "earth", def: 11, mp: 0, icon: "🗿", desc: "堅不可摧的土屬性重甲，格擋 11 點傷害。" },
+    { id: "A17", name: "鎖子銀甲", type: "defense", elem: "none", def: 7, mp: 0, icon: "⛓️", desc: "精鍛無屬性鎧甲，格擋 7 點傷害。" },
+    { id: "A18", name: "九蓮寶塔", type: "defense", elem: "none", def: 0, mp: 0, icon: "🔮", absorb: true, noDrawOnDefend: true, desc: "【特・吸收・傳說】完全吸收敵方任何攻擊傷害與屬性，轉化為強力武器收回手牌（防禦後不抽牌）！" },
+    { id: "A19", name: "黃金聖盾", type: "defense", elem: "light", def: 11, mp: 0, icon: "🥇", desc: "傳說級光屬性聖盾，格擋 11 點並免暗即死。" },
 
-    // 特殊防具 / 最高優先級神界墨筆 (6)
-    { id: "A23", name: "神界墨筆", type: "defense", elem: "none", def: 2, mp: 0, icon: "🖌️", ink: true, priority: 100, desc: "【最高優先級】防守結算時自動排在第一位浮現，立刻消除攻擊屬性（轉為無屬性）並格擋 2 點傷害！" },
-    { id: "M09", name: "神界墨筆·真跡", type: "defense", elem: "none", def: 5, mp: 0, icon: "✒️", ink: true, priority: 110, desc: "【最高優先級】真跡神筆，優先於所有防具浮現，消除攻擊屬性、解除貫穿效果並格擋 5 點傷害！" },
-    { id: "S01", name: "九蓮寶塔", type: "defense", elem: "light", def: 8, mp: 0, icon: "🏯", lotus: true, desc: "鎮壓邪祟，格擋 8 點傷害並回復 2 點 MP。" },
-    { id: "S02", name: "陰陽鏡", type: "defense", elem: "none", def: 3, mp: 0, icon: "🪞", reflect: 0.5, desc: "將本次承受攻擊的一半傷害（向上取整）反射給攻擊者！" },
-    { id: "S03", name: "太陽護身", type: "defense", elem: "light", def: 6, mp: 0, icon: "☀️", purify: true, desc: "免疫即死並淨化自身所有異常狀態，格擋 6 點傷害。" },
-    { id: "S04", name: "精靈玩偶", type: "defense", elem: "wood", def: 12, mp: 0, icon: "🪆", desc: "替身人偶，可強力抵銷 12 點傷害。" },
+    // 特殊防具 / 最高優先級神界墨筆 (12)
+    { id: "A23", name: "神界墨筆", type: "defense", elem: "none", def: 2, mp: 0, icon: "🖌️", ink: true, priority: 100, desc: "【最高優先級】排在第一位浮現，消除攻擊屬性（轉為無屬性）並格擋 2 點傷害！" },
+    { id: "M09", name: "神界墨筆·真跡", type: "defense", elem: "none", def: 5, mp: 0, icon: "✒️", ink: true, priority: 110, desc: "【最高優先級】消除攻擊屬性、解除貫穿與即死並格擋 5 點傷害！" },
+    { id: "S01", name: "九蓮玉座", type: "defense", elem: "light", def: 8, mp: 0, icon: "🏯", lotus: true, desc: "鎮壓邪祟，格擋 8 點傷害並回復 2 點 MP。" },
+    { id: "S02", name: "陰陽鏡", type: "defense", elem: "none", def: 0, mp: 0, icon: "🪞", reflect: true, desc: "【反射】直接將敵方武器反彈給攻擊者自己承受！" },
+    { id: "S03", name: "太陽護身", type: "defense", elem: "light", def: 6, mp: 0, icon: "☀️", purify: true, desc: "免疫即死並淨化異常狀態，格擋 6 點傷害。" },
+    { id: "S04", name: "精靈玩偶", type: "defense", elem: "wood", def: 12, mp: 0, icon: "🪆", desc: "替身人偶，強力抵銷 12 點傷害。" },
+    { id: "S05", name: "玄光魔鏡", type: "defense", elem: "none", def: 2, mp: 0, icon: "🔍", reflect: true, desc: "【反射】將敵方武器反彈給攻擊者自己承受！" },
+    { id: "S06", name: "朱雀羽衣", type: "defense", elem: "fire", def: 9, mp: 0, purify: true, icon: "🦚", desc: "格擋 9 點並淨化異常狀態。" },
+    { id: "S07", name: "白虎戰鎧", type: "defense", elem: "none", def: 10, mp: 0, icon: "🐯", desc: "格擋 10 點傷害的殺伐神甲。" },
+    { id: "S08", name: "八咫神鏡", type: "defense", elem: "none", def: 0, mp: 0, icon: "🪩", wildReflect: true, desc: "【亂彈】將武器隨機反彈給場上任一存活神明（包含自己也可能被打到）！" },
+    { id: "S09", name: "月讀面紗", type: "defense", elem: "dark", def: 8, mp: 0, lotus: true, icon: "🌙", desc: "格擋 8 點傷害並回復 2 點 MP。" },
+    { id: "S10", name: "不朽金身", type: "defense", elem: "light", def: 10, mp: 0, purify: true, icon: "👑", desc: "格擋 10 點、免疫即死並淨化。" },
 
-    // 道具與奇蹟 (8)
+    // 道具與奇蹟 (13)
     { id: "U01", name: "力量粉", type: "buff", elem: "none", mp: 1, icon: "💥", desc: "使下一張攻擊牌傷害 +5！" },
     { id: "U02", name: "生命甘露", type: "heal", elem: "wood", heal: 8, mp: 1, icon: "🧪", desc: "立刻回復 8 點 HP。" },
     { id: "U03", name: "星界靈水", type: "heal", elem: "water", mpGain: 6, mp: 0, icon: "💠", desc: "立刻回復 6 點 MP。" },
@@ -1342,8 +1266,31 @@
     { id: "U05", name: "甘霖奇蹟", type: "heal", elem: "water", heal: 12, mp: 2, icon: "🌧️", desc: "消耗 2 MP，回復 12 點 HP。" },
     { id: "U06", name: "聖盾祝福", type: "buff", elem: "light", shield: 5, mp: 1, icon: "🔰", desc: "獲得 5 點神聖護盾（永久減傷）。" },
     { id: "U07", name: "劇毒魔藥", type: "attack", elem: "dark", power: 4, mp: 1, poison: 3, icon: "☠️", desc: "造成 4 點傷害並附加「中毒 3 回合」。" },
-    { id: "U08", name: "命運抽牌", type: "buff", elem: "none", draw: 2, mp: 1, icon: "🃏", desc: "消耗 1 MP，立刻從神界牌庫抽取 2 張牌。" }
+    { id: "U08", name: "命運抽牌", type: "buff", elem: "none", draw: 2, mp: 1, icon: "🃏", desc: "消耗 1 MP，立刻從神界牌庫抽取 2 張牌。" },
+    { id: "U09", name: "女神之淚", type: "heal", elem: "water", heal: 10, mpGain: 6, mp: 0, icon: "💎", desc: "回復 10 點 HP 與 6 點 MP。" },
+    { id: "U10", name: "仙桃", type: "heal", elem: "wood", heal: 14, mpGain: 3, mp: 1, icon: "🍑", desc: "回復 14 點 HP 與 3 點 MP。" },
+    { id: "U11", name: "狂戰藥劑", type: "buff", elem: "fire", mp: 2, atkBuff: 8, icon: "🧴", desc: "使下一張攻擊牌傷害 +8！" },
+    { id: "U12", name: "鳳凰羽", type: "heal", elem: "fire", heal: 18, mp: 2, icon: "🪶", desc: "大幅回復 18 點 HP。" },
+    { id: "U13", name: "賢者之石", type: "heal", elem: "earth", heal: 15, mpGain: 8, mp: 1, icon: "🪨", desc: "回復 15 點 HP 與 8 點 MP。" },
+
+    // 災厄禁術 (8)
+    { id: "C01", name: "瘟疫之風", type: "attack", elem: "wood", power: 4, mp: 2, poison: 2, icon: "🌫️", desc: "造成 4 點傷害並附加 2 層中毒。" },
+    { id: "C02", name: "業火焚身", type: "attack", elem: "fire", power: 11, mp: 3, icon: "🌋", desc: "災厄火球，造成 11 點傷害。" },
+    { id: "C03", name: "暗黑雷擊", type: "attack", elem: "dark", power: 7, mp: 3, instakill: 0.3, icon: "🌩️", desc: "暗屬性雷擊，30% 機率即死！" },
+    { id: "C04", name: "血色詛咒", type: "attack", elem: "dark", power: 7, mp: 2, pierce: true, icon: "🩸", desc: "【貫穿】無視 2 點防禦的詛咒打擊。" },
+    { id: "C05", name: "極寒風暴", type: "attack", elem: "water", power: 9, mp: 2, icon: "🌨️", desc: "造成 9 點水屬性傷害。" },
+    { id: "C06", name: "隕石墜落", type: "attack", elem: "earth", power: 13, mp: 4, icon: "☄️", desc: "造成 13 點巨額土屬性傷害。" },
+    { id: "C07", name: "神罰之光", type: "attack", elem: "light", power: 9, mp: 3, icon: "⚡", desc: "光屬性神罰（無法被任何防具防禦）。" },
+    { id: "C08", name: "終焉時刻", type: "attack", elem: "dark", power: 10, mp: 4, instakill: 0.45, icon: "⏳", desc: "暗屬性禁術，45% 機率即死！" }
   ];
+
+  function getCardCategory(card) {
+    if (card.absorb || card.reflect || card.wildReflect || card.ink || card.id.startsWith("S") || card.id === "A23" || card.id === "M09") return "special";
+    if (card.id.startsWith("C")) return "curse";
+    if (card.type === "attack") return "attack";
+    if (card.type === "defense") return "defense";
+    return "heal";
+  }
 
   const RANDOM_NAMES = ["熾炎之主", "月詠神女", "蒼穹劍聖", "冥河渡者", "翡翠先知", "雷霆帝君", "星辰旅人", "暗影主教", "晨曦守望", "虛空法師"];
 
@@ -1371,19 +1318,20 @@
   let handPage = 0;
   let isResolving = false;
   let turnTimerHandle = null;
+  let codexFilter = "all";
 
-  // PeerJS 連線狀態
   let peer = null;
   let isHost = false;
   let roomCode = "";
   let myPeerId = "";
   let hostConn = null;
-  let guestConns = {}; // peerId -> DataConnection
-  let lobbyMembers = []; // { id, name, isHost }
+  let guestConns = {};
+  let lobbyMembers = [];
   let onlineMode = "1v1";
   let onlineTimer = 60;
   let isOnlineMatch = false;
   let startFfaCount = 4;
+
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function showToast(msg) {
     const el = $("toast");
@@ -1421,37 +1369,19 @@
       const hand = [];
       for (let c = 0; c < 8; c++) hand.push(drawRandomCard());
       players.push({
-        id: pId,
-        name: pName,
-        team: cfg.teams[i],
-        isAI,
-        hp: 50,
-        maxHp: 50,
-        mp: 10,
-        maxMp: 15,
-        shield: 0,
-        buffAtk: 0,
-        poison: 0,
-        usedThisTurn: 0,
-        alive: true,
-        hand
+        id: pId, name: pName, team: cfg.teams[i], isAI,
+        hp: 50, maxHp: 50, mp: 10, maxMp: 15,
+        shield: 0, buffAtk: 0, poison: 0, usedThisTurn: 0, alive: true, hand
       });
     }
 
     gameState = {
-      mode: modeKey,
-      turn: 1,
-      turnLimit: opts.turnLimit || 0,
-      turnRemaining: opts.turnLimit || 0,
-      phase: "attack", // "attack" | "defense" | "gameover"
-      activeIdx: 0,
-      defenderIdx: 1,
-      targetIdx: 1,
-      pendingAttack: null, // { attackerIdx, card, power, elem, pierce, instakill, poison }
-      stageDefenseCards: [],
+      mode: modeKey, turn: 1,
+      turnLimit: opts.turnLimit || 0, turnRemaining: opts.turnLimit || 0,
+      phase: "attack", activeIdx: 0, defenderIdx: 1, targetIdx: 1,
+      pendingAttack: null, stageDefenseCards: [],
       logs: [`✦ 「${modeKey}」諸神對決開始！由 ${players[0].name} 先攻。`],
-      players,
-      winnerText: ""
+      players, winnerText: ""
     };
 
     selectedIndices = [];
@@ -1460,10 +1390,7 @@
     switchScreen("screen-game");
     renderAll();
     startTurnTimer();
-
-    if (isOnlineMatch && isHost) {
-      broadcast({ type: "GAME_START", state: gameState });
-    }
+    if (isOnlineMatch && isHost) broadcast({ type: "GAME_START", state: gameState });
     maybeRunAITurn();
   }
 
@@ -1478,13 +1405,13 @@
     if (!gameState) return;
     gameState.logs.unshift(msg);
     if (gameState.logs.length > 60) gameState.logs.pop();
-    $("arena-log-toast").textContent = msg;
+    const toast = $("arena-log-toast");
+    toast.classList.remove("warn");
+    toast.textContent = msg;
   }
 
   function broadcastGameSync() {
-    if (isOnlineMatch && isHost) {
-      broadcast({ type: "GAME_SYNC", state: gameState });
-    }
+    if (isOnlineMatch && isHost) broadcast({ type: "GAME_SYNC", state: gameState });
   }
 
   function startTurnTimer() {
@@ -1502,9 +1429,7 @@
       $("turn-timer").textContent = `${Math.max(0, gameState.turnRemaining)}s`;
       if (gameState.turnRemaining <= 0) {
         clearInterval(turnTimerHandle);
-        if (!isOnlineMatch || isHost) {
-          handlePrayAction(true);
-        }
+        if (!isOnlineMatch || isHost) handlePrayAction(true);
       }
     }, 1000);
   }
@@ -1544,7 +1469,7 @@
   }
 
   /* =========================================================
-   * 5. 防具逐件浮現、完全疊加與神界墨筆優先結算
+   * 5. 防具逐件浮現、反射、亂彈、吸收、光暗與墨筆結算
    * ========================================================= */
   function createStageCardHTML(card, extraClass = "", styleAttr = "") {
     const em = ELEM_META[card.elem] || ELEM_META.none;
@@ -1570,7 +1495,6 @@
     const attacker = gameState.players[atk.attackerIdx];
     const defender = gameState.players[gameState.defenderIdx];
 
-    // 神界墨筆 (A23 / M09) 最高優先級排最前面
     const ordered = [...defenseCards].sort((a, b) => {
       const pa = (a.id === "M09" ? 110 : a.id === "A23" ? 100 : a.priority || 0);
       const pb = (b.id === "M09" ? 110 : b.id === "A23" ? 100 : b.priority || 0);
@@ -1580,7 +1504,12 @@
     const slot = $("stage-defense-slot");
     slot.innerHTML = "";
     let totalDef = 0;
-    let reflected = 0;
+    let isReflected = false;
+    let isWildReflected = false;
+    let isAbsorbed = false;
+    let absorbCardName = "";
+    let reflectCardName = "";
+    let noDrawAfterDefend = false;
     let nullifyInstakill = false;
 
     for (let i = 0; i < ordered.length; i++) {
@@ -1589,10 +1518,8 @@
       const isInk = card.id === "A23" || card.id === "M09";
       const wrap = document.createElement("div");
       wrap.innerHTML = createStageCardHTML(card, `defense-pop ${isInk ? "ink-override" : ""}`, `z-index:${z};`);
-      const node = wrap.firstElementChild;
-      slot.appendChild(node);
+      slot.appendChild(wrap.firstElementChild);
 
-      // 移除舊徽章並顯示「第 X / Y 件」
       slot.querySelectorAll(".stack-badge").forEach(b => b.remove());
       const badge = document.createElement("div");
       badge.className = "stack-badge";
@@ -1602,7 +1529,7 @@
       if (isInk) {
         SFX.ink();
         atk.elem = "none";
-        if (card.id === "M09") atk.pierce = false;
+        if (card.id === "M09") { atk.pierce = false; nullifyInstakill = true; }
         pushLog(`🖌️ ${defender.name} 祭出「${card.name}」！攻擊屬性已抹除為無屬性！`);
         renderAttackSlot();
       } else {
@@ -1612,7 +1539,10 @@
       if (card.lotus) defender.mp = Math.min(defender.maxMp, defender.mp + 2);
       if (card.purify) { defender.poison = 0; nullifyInstakill = true; }
       if (card.elem === "light") nullifyInstakill = true;
-      if (card.reflect) reflected += Math.ceil(atk.power * card.reflect);
+      if (card.absorb) { isAbsorbed = true; absorbCardName = card.name; }
+      if (card.noDrawOnDefend) { noDrawAfterDefend = true; }
+      if (card.wildReflect) { isWildReflected = true; reflectCardName = card.name; }
+      else if (card.reflect) { isReflected = true; reflectCardName = card.name; }
       totalDef += card.def || 0;
 
       if (i < ordered.length - 1) await sleep(650);
@@ -1620,39 +1550,80 @@
 
     if (ordered.length > 0) await sleep(420);
 
-    // 結算傷害
-    let finalDmg = 0;
-    if (atk.instakill && !nullifyInstakill && Math.random() < atk.instakill) {
-      finalDmg = defender.hp;
-      pushLog(`🌑 暗影降臨！${atk.card.name} 觸發即死，${defender.name} 殞落！`);
-    } else {
-      const effectiveDef = totalDef + defender.shield - (atk.pierce ? 2 : 0);
-      finalDmg = Math.max(0, atk.power - Math.max(0, effectiveDef));
-      if (defender.shield > 0 && atk.power > 0) {
-        defender.shield = Math.max(0, defender.shield - Math.min(defender.shield, atk.power));
+    // 結算順序：吸收 > 亂彈 > 反射 > 一般防禦（光屬性無視防具）
+    if (isAbsorbed) {
+      const absorbedWeapon = {
+        ...atk.card,
+        uid: Math.random().toString(36).slice(2, 9),
+        power: Math.max((atk.power || atk.card.power || 0) + 3, 10),
+        elem: atk.elem || atk.card.elem || "none",
+        name: `✨${atk.card.name}·吸收`,
+        desc: `由【${absorbCardName}】吸收轉化的強力武器（原屬性與傷害已強化）。`
+      };
+      if (defender.hand.length < 24) defender.hand.push(absorbedWeapon);
+      pushLog(`🔮 ${defender.name} 祭出「${absorbCardName}」發動【吸收】！完全吸收「${atk.card.name}」的傷害與屬性，轉化為強力武器「${absorbedWeapon.name}（攻 ${absorbedWeapon.power}）」收回手牌！（防禦後不抽牌）`);
+    } else if (isWildReflected || isReflected) {
+      const oldAttackerIdx = atk.attackerIdx;
+      const oldDefenderIdx = gameState.defenderIdx;
+      const aliveIdxList = gameState.players.map((p, idx) => p.alive ? idx : -1).filter(idx => idx !== -1);
+      const newTargetIdx = isWildReflected
+        ? aliveIdxList[Math.floor(Math.random() * aliveIdxList.length)]
+        : oldAttackerIdx;
+      const newTarget = gameState.players[newTargetIdx];
+
+      if (ordered.length > 0 && !noDrawAfterDefend) {
+        defender.usedThisTurn = (defender.usedThisTurn || 0) + ordered.length;
       }
-      if (atk.poison && finalDmg > 0) defender.poison += atk.poison;
+
+      // 武器使用者變為原防守者，重新進入防守階段讓新目標防禦
+      gameState.pendingAttack = {
+        ...atk,
+        attackerIdx: oldDefenderIdx
+      };
+      gameState.defenderIdx = newTargetIdx;
+      gameState.phase = "defense";
+      selectedIndices = [];
+
+      if (isWildReflected) {
+        pushLog(`🪩 ${defender.name} 使用「${reflectCardName}」發動【亂彈】！武器使用者轉為 ${defender.name}，隨機反彈指向 ${newTarget.name}！請 ${newTarget.name} 進行防禦！`);
+      } else {
+        pushLog(`🪞 ${defender.name} 使用「${reflectCardName}」發動【反射】！武器使用者轉為 ${defender.name}，反彈給 ${newTarget.name}！請 ${newTarget.name} 進行防禦！`);
+      }
+
+      isResolving = false;
+      renderAll();
+      broadcastGameSync();
+      maybeRunAITurn();
+      return;
+    } else {
+      let finalDmg = 0;
+      if (atk.instakill && !nullifyInstakill && Math.random() < atk.instakill) {
+        finalDmg = defender.hp;
+        pushLog(`🌑 暗影降臨！${atk.card.name} 觸發即死，${defender.name} 殞落！`);
+      } else {
+        const appliedDef = atk.elem === "light" ? 0 : totalDef;
+        const effectiveDef = appliedDef + defender.shield - (atk.pierce ? 2 : 0);
+        finalDmg = Math.max(0, atk.power - Math.max(0, effectiveDef));
+        if (defender.shield > 0 && atk.power > 0) {
+          defender.shield = Math.max(0, defender.shield - Math.min(defender.shield, atk.power));
+        }
+        if (atk.poison && finalDmg > 0) defender.poison += atk.poison;
+      }
+      defender.hp = Math.max(0, defender.hp - finalDmg);
+      if (defender.hp <= 0) defender.alive = false;
+      if (atk.elem === "light") {
+        pushLog(`✨ 光屬性無法被任何防具防禦！${attacker.name} 對 ${defender.name} 造成 ${finalDmg} 點傷害！`);
+      } else {
+        pushLog(`⚔ ${attacker.name} 造成 ${finalDmg} 點傷害（防禦 ${totalDef}），${defender.name} 剩餘 HP ${defender.hp}。`);
+      }
     }
 
-    defender.hp = Math.max(0, defender.hp - finalDmg);
-    if (reflected > 0) {
-      attacker.hp = Math.max(0, attacker.hp - reflected);
-      pushLog(`🪞 陰陽鏡反彈 ${reflected} 點傷害給 ${attacker.name}！`);
-    }
-    if (defender.hp <= 0) defender.alive = false;
-    if (attacker.hp <= 0) attacker.alive = false;
-
-    pushLog(`⚔ ${attacker.name} 造成 ${finalDmg} 點傷害（防禦 ${totalDef}），${defender.name} 剩餘 HP ${defender.hp}。`);
-
-    // 記錄防守方本回合使用的防具張數
-    if (ordered.length > 0) {
+    if (ordered.length > 0 && !noDrawAfterDefend) {
       defender.usedThisTurn = (defender.usedThisTurn || 0) + ordered.length;
     }
 
     gameState.pendingAttack = null;
-    if (!checkVictory()) {
-      advanceTurn();
-    }
+    if (!checkVictory()) advanceTurn();
     isResolving = false;
     renderAll();
     broadcastGameSync();
@@ -1666,23 +1637,16 @@
       if (count > 0 && p.alive) {
         let drawn = 0;
         for (let i = 0; i < count; i++) {
-          if (p.hand.length < 24) {
-            p.hand.push(drawRandomCard());
-            drawn++;
-          }
+          if (p.hand.length < 24) { p.hand.push(drawRandomCard()); drawn++; }
         }
-        if (drawn > 0) {
-          pushLog(`🃏 ${p.name} 回合結束補抽 ${drawn} 張牌（本回合使用 ${count} 張）。`);
-        }
+        if (drawn > 0) pushLog(`🃏 ${p.name} 回合結束補抽 ${drawn} 張牌（本回合使用 ${count} 張）。`);
       }
       p.usedThisTurn = 0;
     });
   }
 
   function advanceTurn() {
-    // 回合結束後，依本回合使用過的牌數自動補抽
     refillUsedCardsAfterTurn();
-
     const nextIdx = findNextAlive(gameState.activeIdx);
     if (nextIdx === -1) return;
     gameState.activeIdx = nextIdx;
@@ -1714,21 +1678,13 @@
     const myIdx = getMyPlayerIdx();
 
     if (gameState.phase === "attack") {
-      if (gameState.activeIdx !== myIdx) {
-        showToast("尚未輪到你的回合");
-        return;
-      }
-      if (selectedIndices.length !== 1) {
-        showToast("攻擊階段請選擇 1 張卡牌");
-        return;
-      }
+      if (gameState.activeIdx !== myIdx) { showToast("尚未輪到你的回合"); return; }
+      if (selectedIndices.length !== 1) { showToast("攻擊階段請選擇 1 張卡牌"); return; }
       const p = gameState.players[myIdx];
       const card = p.hand[selectedIndices[0]];
       if (!card) return;
-      if ((card.mp || 0) > p.mp) {
-        showToast("MP 不足！");
-        return;
-      }
+      if (card.type === "defense") { showToast("攻擊階段不能主動打出防具牌！"); return; }
+      if ((card.mp || 0) > p.mp) { showToast("MP 不足！"); return; }
       p.mp -= (card.mp || 0);
       p.hand.splice(selectedIndices[0], 1);
       p.usedThisTurn = (p.usedThisTurn || 0) + 1;
@@ -1738,15 +1694,9 @@
     }
 
     if (gameState.phase === "defense") {
-      if (gameState.defenderIdx !== myIdx) {
-        showToast("等待防守方出牌");
-        return;
-      }
+      if (gameState.defenderIdx !== myIdx) { showToast("等待防守方出牌"); return; }
       const p = gameState.players[myIdx];
-      const picked = selectedIndices
-        .map(i => p.hand[i])
-        .filter(c => c && c.type === "defense");
-      // 移除手牌（由後往前）
+      const picked = selectedIndices.map(i => p.hand[i]).filter(c => c && c.type === "defense");
       [...selectedIndices].sort((a, b) => b - a).forEach(i => {
         if (p.hand[i] && p.hand[i].type === "defense") p.hand.splice(i, 1);
       });
@@ -1762,28 +1712,22 @@
       if (card.heal) p.hp = Math.min(p.maxHp, p.hp + card.heal);
       if (card.mpGain) p.mp = Math.min(p.maxMp, p.mp + card.mpGain);
       pushLog(`✨ ${p.name} 使用「${card.name}」，回復${card.heal ? ` ${card.heal} HP` : ""}${card.mpGain ? ` ${card.mpGain} MP` : ""}！`);
-      advanceTurn();
-      renderAll();
-      broadcastGameSync();
-      maybeRunAITurn();
+      advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
       return;
     }
     if (card.type === "buff") {
       SFX.heal();
       if (card.id === "U01") p.buffAtk += 5;
+      if (card.atkBuff) p.buffAtk += card.atkBuff;
       if (card.shield) p.shield += card.shield;
       if (card.draw) {
         for (let i = 0; i < card.draw; i++) if (p.hand.length < 24) p.hand.push(drawRandomCard());
       }
       pushLog(`🌟 ${p.name} 施放「${card.name}」，獲得增益效果！`);
-      advanceTurn();
-      renderAll();
-      broadcastGameSync();
-      maybeRunAITurn();
+      advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
       return;
     }
 
-    // 攻擊卡 -> 進入防守階段
     SFX.attack();
     const power = (card.power || 0) + (p.buffAtk || 0);
     p.buffAtk = 0;
@@ -1792,44 +1736,28 @@
       : findNextAlive(attackerIdx, p.team);
     gameState.defenderIdx = defIdx;
     gameState.pendingAttack = {
-      attackerIdx,
-      card,
-      power,
-      elem: card.elem,
-      pierce: !!card.pierce,
-      instakill: card.instakill || 0,
-      poison: card.poison || 0
+      attackerIdx, card, power,
+      elem: card.elem, pierce: !!card.pierce,
+      instakill: card.instakill || 0, poison: card.poison || 0
     };
     gameState.phase = "defense";
     selectedIndices = [];
     pushLog(`⚔ ${p.name} 對 ${gameState.players[defIdx].name} 打出「${card.name}」（傷害 ${power}）！`);
-    renderAll();
-    broadcastGameSync();
-    maybeRunAITurn();
+    renderAll(); broadcastGameSync(); maybeRunAITurn();
   }
 
   function handlePrayAction(fromTimer = false) {
     if (!gameState || isResolving || gameState.phase === "gameover") return;
     const actorIdx = gameState.phase === "attack" ? gameState.activeIdx : gameState.defenderIdx;
     const myIdx = getMyPlayerIdx();
-    if (!fromTimer && actorIdx !== myIdx) {
-      showToast("尚未輪到你行動");
-      return;
-    }
-    if (gameState.phase === "defense") {
-      // 防守放棄防禦直接結算
-      resolveDefenseSequence([]);
-      return;
-    }
+    if (!fromTimer && actorIdx !== myIdx) { showToast("尚未輪到你行動"); return; }
+    if (gameState.phase === "defense") { resolveDefenseSequence([]); return; }
     const p = gameState.players[actorIdx];
     p.mp = Math.min(p.maxMp, p.mp + 2);
     if (p.hand.length < 24) p.hand.push(drawRandomCard());
     SFX.heal();
     pushLog(`🙏 ${p.name} 虔誠祈禱：+2 MP 並抽取 1 張牌。`);
-    advanceTurn();
-    renderAll();
-    broadcastGameSync();
-    maybeRunAITurn();
+    advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
   }
 
   function maybeRunAITurn() {
@@ -1842,7 +1770,7 @@
     setTimeout(() => {
       if (!gameState || gameState.phase === "gameover" || isResolving) return;
       if (gameState.phase === "attack") {
-        const playable = actor.hand.map((c, idx) => ({ c, idx })).filter(x => (x.c.mp || 0) <= actor.mp);
+        const playable = actor.hand.map((c, idx) => ({ c, idx })).filter(x => (x.c.mp || 0) <= actor.mp && x.c.type !== "defense");
         const atkPick = playable.find(x => x.c.type === "attack");
         const utilPick = playable.find(x => x.c.type === "heal" && actor.hp <= 18);
         const pick = utilPick || atkPick || null;
@@ -1850,10 +1778,7 @@
           actor.mp = Math.min(actor.maxMp, actor.mp + 2);
           if (actor.hand.length < 24) actor.hand.push(drawRandomCard());
           pushLog(`🙏 ${actor.name} 祈禱回復 2 MP 並抽 1 張牌。`);
-          advanceTurn();
-          renderAll();
-          broadcastGameSync();
-          maybeRunAITurn();
+          advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
           return;
         }
         actor.mp -= (pick.c.mp || 0);
@@ -1874,14 +1799,11 @@
   }
 
   /* =========================================================
-   * 7. 畫面渲染
+   * 7. 畫面渲染（含防禦即時提示與選牌鎖定）
    * ========================================================= */
   function renderAttackSlot() {
     const slot = $("stage-attack-slot");
-    if (!gameState?.pendingAttack) {
-      slot.innerHTML = "尚未出牌";
-      return;
-    }
+    if (!gameState?.pendingAttack) { slot.innerHTML = "尚未出牌"; return; }
     const { card, power, elem } = gameState.pendingAttack;
     slot.innerHTML = createStageCardHTML({ ...card, power, elem });
   }
@@ -1895,13 +1817,30 @@
 
     $("turn-indicator").textContent = `第 ${gameState.turn} 回合`;
     $("phase-banner").textContent =
-      gameState.phase === "attack"
-        ? `攻擊階段：${active?.name || ""}`
-        : gameState.phase === "defense"
-        ? `防守階段：${defender?.name || ""}`
-        : "神戰終局";
+      gameState.phase === "attack" ? `攻擊階段：${active?.name || ""}` :
+      gameState.phase === "defense" ? `防守階段：${defender?.name || ""}` : "神戰終局";
 
-    // 目標選擇列
+    // 防禦階段即時提示
+    const toast = $("arena-log-toast");
+    if (gameState.phase === "defense" && gameState.defenderIdx === myIdx && gameState.pendingAttack) {
+      const atk = gameState.pendingAttack;
+      const em = ELEM_META[atk.elem] || ELEM_META.none;
+      let tip = `🛡️ 防禦提示：敵方【${em.icon}${em.label}屬性】傷害 ${atk.power}`;
+      if (atk.elem === "dark" && atk.instakill) {
+        tip += "！⚠️ 暗屬性具即死風險，建議用光屬性防具／太陽護身／神界墨筆免疫！";
+        toast.classList.add("warn");
+      } else if (atk.elem === "light") {
+        tip += "！⚠️ 光屬性無法被任何防具防禦，建議用【神界墨筆】消除屬性！";
+        toast.classList.add("warn");
+      } else if (atk.pierce) {
+        tip += "！⚠️ 貫穿攻擊，建議疊加高防具或【神界墨筆·真跡】！";
+        toast.classList.add("warn");
+      } else {
+        toast.classList.remove("warn");
+      }
+      toast.textContent = tip;
+    }
+
     const tbar = $("target-selector");
     tbar.innerHTML = "";
     gameState.players.forEach((p, idx) => {
@@ -1919,11 +1858,8 @@
     });
 
     renderAttackSlot();
-    if (!gameState.pendingAttack && !isResolving) {
-      $("stage-defense-slot").innerHTML = "尚未防禦";
-    }
+    if (!gameState.pendingAttack && !isResolving) $("stage-defense-slot").innerHTML = "尚未防禦";
 
-    // 手牌 4x2 分頁
     const hand = me ? me.hand : [];
     const totalPages = Math.max(1, Math.ceil(hand.length / 8));
     if (handPage >= totalPages) handPage = totalPages - 1;
@@ -1935,6 +1871,9 @@
     const grid = $("hand-grid");
     grid.innerHTML = "";
     const start = handPage * 8;
+    const isMyAttack = gameState.phase === "attack" && gameState.activeIdx === myIdx;
+    const isMyDefense = gameState.phase === "defense" && gameState.defenderIdx === myIdx;
+
     for (let slotIdx = 0; slotIdx < 8; slotIdx++) {
       const idx = start + slotIdx;
       const card = hand[idx];
@@ -1946,32 +1885,27 @@
       }
       const em = ELEM_META[card.elem] || ELEM_META.none;
       const isSelected = selectedIndices.includes(idx);
-      const isDefenseTurn = gameState.phase === "defense" && gameState.defenderIdx === myIdx;
-      const unusable = isDefenseTurn ? card.type !== "defense" : (gameState.phase === "attack" && gameState.activeIdx === myIdx && (card.mp || 0) > me.mp);
+      let unusable = false;
+      if (isMyDefense) unusable = card.type !== "defense";
+      else if (isMyAttack) unusable = card.type === "defense" || (card.mp || 0) > me.mp;
+      else unusable = true;
 
-      // 判定六大卡牌類型色調：weapon / armor / accessory / miracle / relic / disaster
       let catClass = "cat-weapon";
       if (card.type === "attack") {
-        catClass = card.instakill || card.poison ? "cat-disaster" : (card.id.startsWith("U") ? "cat-miracle" : "cat-weapon");
+        catClass = card.instakill || card.poison || card.id.startsWith("C") ? "cat-disaster" : (card.id.startsWith("U") ? "cat-miracle" : "cat-weapon");
       } else if (card.type === "defense") {
-        catClass = card.id.startsWith("S") ? "cat-accessory" : "cat-armor";
+        catClass = card.id.startsWith("S") || card.absorb || card.ink ? "cat-accessory" : "cat-armor";
       } else if (card.type === "heal") {
         catClass = "cat-relic";
       } else if (card.type === "buff") {
         catClass = card.id === "U06" ? "cat-accessory" : "cat-miracle";
       }
 
-      // 底部效果文字（以屬性顏色呈現，不重複顯示屬性圖示）
       let effectText = "";
-      if (card.type === "attack") {
-        effectText = `攻${card.power}${card.poison ? "・毒" : card.pierce ? "・貫" : ""}`;
-      } else if (card.type === "defense") {
-        effectText = `防${card.def}${card.ink ? "・消屬" : card.reflect ? "・反傷" : ""}`;
-      } else if (card.type === "heal") {
-        effectText = `${card.heal ? `回${card.heal}HP` : `回${card.mpGain}MP`}`;
-      } else {
-        effectText = `${card.id === "U01" ? "攻+5" : card.shield ? `盾+${card.shield}` : card.draw ? `抽${card.draw}張` : "增益"}`;
-      }
+      if (card.type === "attack") effectText = `攻${card.power}${card.poison ? "・毒" : card.pierce ? "・貫" : card.instakill ? "・即死" : ""}`;
+      else if (card.type === "defense") effectText = card.absorb ? "吸收" : `防${card.def}${card.ink ? "・消屬" : card.wildReflect ? "・亂彈" : card.reflect ? "・反射" : ""}`;
+      else if (card.type === "heal") effectText = `${card.heal ? `HP+${card.heal}` : ""}${card.mpGain ? ` MP+${card.mpGain}` : ""}`.trim();
+      else effectText = `${card.id === "U01" ? "攻+5" : card.atkBuff ? `攻+${card.atkBuff}` : card.shield ? `盾+${card.shield}` : card.draw ? `抽${card.draw}張` : "增益"}`;
 
       const tile = document.createElement("div");
       tile.className = `card-tile ${catClass} ${isSelected ? "selected" : ""} ${unusable ? "disabled" : ""}`;
@@ -1994,9 +1928,15 @@
         openModal("modal-card-detail");
       };
       tile.onclick = () => {
+        if (unusable) {
+          if (isMyDefense) showToast("防禦階段只能選取防具牌！");
+          else if (isMyAttack && card.type === "defense") showToast("攻擊階段不能主動打出防具牌！");
+          else if (isMyAttack) showToast("MP 不足，無法使用該卡牌！");
+          else showToast("現在不是你的操作回合！");
+          return;
+        }
         SFX.click();
-        if (gameState.phase === "defense" && gameState.defenderIdx === myIdx) {
-          if (card.type !== "defense") return;
+        if (isMyDefense) {
           if (selectedIndices.includes(idx)) selectedIndices = selectedIndices.filter(x => x !== idx);
           else selectedIndices.push(idx);
         } else {
@@ -2007,10 +1947,8 @@
       grid.appendChild(tile);
     }
 
-    // 底部按鈕文字
-    const isMyDef = gameState.phase === "defense" && gameState.defenderIdx === myIdx;
-    $("btn-confirm-play").textContent = isMyDef ? `確認防禦 (${selectedIndices.length})` : "確認出牌";
-    $("btn-pray").textContent = isMyDef ? "放棄防禦" : "🙏 祈禱 (+2MP/抽1)";
+    $("btn-confirm-play").textContent = isMyDefense ? `確認防禦 (${selectedIndices.length})` : "確認出牌";
+    $("btn-pray").textContent = isMyDefense ? "放棄防禦" : "🙏 祈禱 (+2MP/抽1)";
   }
 
   /* =========================================================
@@ -2021,23 +1959,16 @@
     dot.textContent = text;
     dot.style.color = color;
   }
-
   function destroyPeer() {
     try { if (peer) peer.destroy(); } catch (_) {}
-    peer = null;
-    hostConn = null;
-    guestConns = {};
-    isHost = false;
-    roomCode = "";
+    peer = null; hostConn = null; guestConns = {}; isHost = false; roomCode = "";
     setPeerStatus("離線");
   }
-
   function broadcast(payload) {
     Object.values(guestConns).forEach(conn => {
       try { if (conn.open) conn.send(payload); } catch (_) {}
     });
   }
-
   function addChatMessage(sender, msg) {
     const box = $("lobby-chat-log");
     const div = document.createElement("div");
@@ -2045,46 +1976,36 @@
     box.appendChild(div);
     box.scrollTop = box.scrollHeight;
   }
-
   function renderLobby() {
     $("lobby-panel").style.display = "flex";
     $("lobby-room-code").textContent = roomCode || "------";
     $("lobby-mode-label").textContent = `${onlineMode} / ${onlineTimer ? onlineTimer + "s" : "不限時"}`;
     $("lobby-role-badge").textContent = isHost ? "房主" : "訪客";
     $("btn-start-online-game").style.display = isHost ? "block" : "none";
-
-    // 非 blob/about 協議時顯示複製邀請連結
     const canShareLink = location.protocol === "http:" || location.protocol === "https:";
     $("btn-copy-link").style.display = canShareLink ? "block" : "none";
-
-    const list = $("lobby-member-list");
-    list.innerHTML = lobbyMembers.map((m, i) => `
+    $("lobby-member-list").innerHTML = lobbyMembers.map((m, i) => `
       <div class="member-item">
         <span>${i + 1}. ${m.name}</span>
         <span class="member-badge">${m.isHost ? "房主" : "神明"}</span>
       </div>
     `).join("");
   }
-
   function hostCreateRoom() {
     destroyPeer();
     isHost = true;
     roomCode = String(Math.floor(100000 + Math.random() * 900000));
     setPeerStatus("建立中...", "var(--gold-bright)");
-
     try {
       peer = new Peer("godfield_" + roomCode);
     } catch (err) {
-      // Canvas 預覽環境封鎖 WebSocket 時，自動降級為離線模擬大廳
-      peer = null;
-      myPeerId = "local_" + roomCode;
+      peer = null; myPeerId = "local_" + roomCode;
       setPeerStatus("預覽離線模擬", "#f4d38c");
       lobbyMembers = [{ id: myPeerId, name: myName, isHost: true }];
       renderLobby();
-      addChatMessage("系統", `目前預覽環境封鎖 WebSocket，已切換為本機模擬房間 ${roomCode}（下載後於一般瀏覽器開啟即可跨裝置連線）。`);
+      addChatMessage("系統", `目前預覽環境封鎖 WebSocket，已切換為本機模擬房間 ${roomCode}。`);
       return;
     }
-
     peer.on("open", id => {
       myPeerId = id;
       setPeerStatus("房主已連線", "#6cd98f");
@@ -2092,7 +2013,6 @@
       renderLobby();
       addChatMessage("系統", `房間 ${roomCode} 已建立，等待其他神明加入…`);
     });
-
     peer.on("connection", conn => {
       guestConns[conn.peer] = conn;
       conn.on("data", data => handleHostData(conn, data));
@@ -2103,18 +2023,15 @@
         renderLobby();
       });
     });
-
     peer.on("error", err => {
       setPeerStatus("連線錯誤", "#ff785a");
       showToast("PeerJS 錯誤：" + (err.type || err.message));
     });
   }
-
   function handleHostData(conn, data) {
     if (!data || !data.type) return;
     if (data.type === "JOIN_REQ") {
-      const existing = lobbyMembers.find(m => m.id === conn.peer);
-      if (!existing) {
+      if (!lobbyMembers.find(m => m.id === conn.peer)) {
         lobbyMembers.push({ id: conn.peer, name: data.name || "訪客神明", isHost: false });
       }
       conn.send({ type: "JOIN_OK", roomCode, members: lobbyMembers, mode: onlineMode, timer: onlineTimer });
@@ -2126,26 +2043,17 @@
       broadcast(data);
     }
   }
-
   function guestJoinRoom(code) {
     const clean = (code || "").trim();
-    if (!/^\d{6}$/.test(clean)) {
-      showToast("請輸入 6 位數字房間代碼");
-      return;
-    }
+    if (!/^\d{6}$/.test(clean)) { showToast("請輸入 6 位數字房間代碼"); return; }
     destroyPeer();
-    isHost = false;
-    roomCode = clean;
+    isHost = false; roomCode = clean;
     setPeerStatus("連線中...", "var(--gold-bright)");
-
-    try {
-      peer = new Peer();
-    } catch (err) {
+    try { peer = new Peer(); } catch (err) {
       setPeerStatus("預覽環境不支援連線", "#ff785a");
-      showToast("目前預覽環境封鎖 WebSocket，請下載檔案至瀏覽器開啟以加入房間。");
+      showToast("目前預覽環境封鎖 WebSocket，請下載檔案至瀏覽器開啟。");
       return;
     }
-
     peer.on("open", id => {
       myPeerId = id;
       hostConn = peer.connect("godfield_" + clean);
@@ -2164,7 +2072,6 @@
       showToast("PeerJS 錯誤：" + (err.type || err.message));
     });
   }
-
   function handleGuestData(data) {
     if (!data || !data.type) return;
     if (data.type === "JOIN_OK" || data.type === "LOBBY_SYNC") {
@@ -2175,20 +2082,16 @@
     } else if (data.type === "LOBBY_CHAT") {
       addChatMessage(data.name || "神明", data.msg);
     } else if (data.type === "GAME_START") {
-      isOnlineMatch = true;
-      gameState = data.state;
-      switchScreen("screen-game");
-      renderAll();
-      startTurnTimer();
+      isOnlineMatch = true; gameState = data.state;
+      switchScreen("screen-game"); renderAll(); startTurnTimer();
     } else if (data.type === "GAME_SYNC") {
-      gameState = data.state;
-      renderAll();
+      gameState = data.state; renderAll();
       if (gameState.phase === "gameover") showGameOver();
     }
   }
 
   /* =========================================================
-   * 9. 事件綁定
+   * 9. 事件綁定與圖鑑篩選
    * ========================================================= */
   $("player-name-input").value = myName;
   $("player-name-input").addEventListener("input", e => {
@@ -2206,15 +2109,11 @@
     btn.onclick = () => {
       SFX.click();
       const mode = btn.dataset.mode;
-      if (mode === "FFA") {
-        $("start-ffa-count-bar").style.display = "flex";
-        return;
-      }
+      if (mode === "FFA") { $("start-ffa-count-bar").style.display = "flex"; return; }
       $("start-ffa-count-bar").style.display = "none";
       initGame(mode, { online: false, turnLimit: 0 });
     };
   });
-
   document.querySelectorAll("#start-ffa-chips .chip").forEach(ch => {
     ch.onclick = () => {
       SFX.click();
@@ -2225,7 +2124,6 @@
       $("btn-start-ffa-confirm").textContent = `⚔ 開始 ${startFfaCount} 人神界混戰`;
     };
   });
-
   $("btn-start-ffa-confirm").onclick = () => {
     SFX.click();
     initGame(`FFA${startFfaCount}`, { online: false, turnLimit: 0 });
@@ -2243,25 +2141,17 @@
       $("tab-" + btn.dataset.tab).classList.add("active");
     };
   });
-
   document.querySelectorAll("#online-mode-chips .chip").forEach(ch => {
     ch.onclick = () => {
       document.querySelectorAll("#online-mode-chips .chip").forEach(c => c.classList.remove("active"));
       ch.classList.add("active");
       const m = ch.dataset.omode;
       const ffaWrap = $("online-ffa-select-wrap");
-      if (m === "FFA") {
-        ffaWrap.style.display = "flex";
-        onlineMode = `FFA${$("online-ffa-select").value}`;
-      } else {
-        ffaWrap.style.display = "none";
-        onlineMode = m;
-      }
+      if (m === "FFA") { ffaWrap.style.display = "flex"; onlineMode = `FFA${$("online-ffa-select").value}`; }
+      else { ffaWrap.style.display = "none"; onlineMode = m; }
     };
   });
-  $("online-ffa-select").onchange = e => {
-    onlineMode = `FFA${e.target.value}`;
-  };
+  $("online-ffa-select").onchange = e => { onlineMode = `FFA${e.target.value}`; };
   document.querySelectorAll("#online-timer-chips .chip").forEach(ch => {
     ch.onclick = () => {
       document.querySelectorAll("#online-timer-chips .chip").forEach(c => c.classList.remove("active"));
@@ -2281,9 +2171,7 @@
     try {
       const txt = await navigator.clipboard.readText();
       $("join-code-input").value = (txt || "").replace(/\D/g, "").slice(0, 6);
-    } catch (_) {
-      showToast("請手動輸入 6 位房號");
-    }
+    } catch (_) { showToast("請手動輸入 6 位房號"); }
   };
   $("btn-copy-code").onclick = () => {
     navigator.clipboard?.writeText(roomCode).catch(() => {});
@@ -2294,7 +2182,6 @@
     navigator.clipboard?.writeText(url).catch(() => {});
     showToast("已複製邀請連結");
   };
-
   document.querySelectorAll(".qchat").forEach(btn => {
     btn.onclick = () => {
       const msg = btn.dataset.msg;
@@ -2304,7 +2191,6 @@
       else if (hostConn && hostConn.open) hostConn.send(payload);
     };
   });
-
   $("btn-start-online-game").onclick = () => {
     if (!isHost) return;
     SFX.click();
@@ -2312,19 +2198,16 @@
     const roster = [];
     for (let i = 0; i < cfg.count; i++) {
       const m = lobbyMembers[i];
-      if (m) roster.push({ id: m.id, name: m.name, isAI: false });
-      else roster.push({ id: `ai_${i}`, name: RANDOM_NAMES[i % RANDOM_NAMES.length], isAI: true });
+      roster.push(m ? { id: m.id, name: m.name, isAI: false } : { id: `ai_${i}`, name: RANDOM_NAMES[i % RANDOM_NAMES.length], isAI: true });
     }
     initGame(onlineMode, { online: true, roster, turnLimit: onlineTimer });
   };
 
-  // 遊戲內控制
   $("btn-page-prev").onclick = () => { if (handPage > 0) { handPage--; SFX.click(); renderAll(); } };
   $("btn-page-next").onclick = () => { handPage++; SFX.click(); renderAll(); };
   $("btn-confirm-play").onclick = handleConfirmPlay;
   $("btn-pray").onclick = () => handlePrayAction(false);
 
-  // 狀態與選單
   $("btn-open-status").onclick = () => {
     SFX.click();
     if (!gameState) return;
@@ -2355,9 +2238,12 @@
     openModal("modal-menu");
   };
   $("menu-mode-select").onchange = e => {
-    const newMode = e.target.value;
     closeModal("modal-menu");
-    initGame(newMode, { online: false, turnLimit: 0 });
+    initGame(e.target.value, { online: false, turnLimit: 0 });
+  };
+  $("btn-menu-rules").onclick = () => {
+    closeModal("modal-menu");
+    openModal("modal-rules");
   };
   $("btn-menu-log").onclick = () => {
     closeModal("modal-menu");
@@ -2366,7 +2252,24 @@
   };
 
   function openCodex() {
-    $("codex-list-body").innerHTML = CARD_DB.map(c => {
+    const filters = [
+      { id: "all", label: "全部" },
+      { id: "attack", label: "武器" },
+      { id: "defense", label: "防具" },
+      { id: "special", label: "特殊/墨筆" },
+      { id: "heal", label: "道具奇蹟" },
+      { id: "curse", label: "災厄禁術" }
+    ];
+    $("codex-filter-bar").innerHTML = filters.map(f => `
+      <button type="button" class="chip ${codexFilter === f.id ? "active" : ""}" data-cf="${f.id}" style="flex-shrink:0;">${f.label}</button>
+    `).join("");
+    $("codex-filter-bar").querySelectorAll(".chip").forEach(btn => {
+      btn.onclick = () => { SFX.click(); codexFilter = btn.dataset.cf; openCodex(); };
+    });
+
+    const list = codexFilter === "all" ? CARD_DB : CARD_DB.filter(c => getCardCategory(c) === codexFilter);
+    $("codex-count-label").textContent = `(${list.length} / ${CARD_DB.length})`;
+    $("codex-list-body").innerHTML = list.map(c => {
       const em = ELEM_META[c.elem] || ELEM_META.none;
       return `
         <div class="codex-item">
@@ -2392,7 +2295,6 @@
   $("btn-home-sound").onclick = toggleSound;
   $("btn-menu-sound").onclick = toggleSound;
 
-  // 全螢幕切換功能
   function updateFullscreenButtons() {
     const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
     const homeBtn = $("btn-home-fullscreen");
@@ -2400,55 +2302,33 @@
     if (homeBtn) homeBtn.textContent = isFs ? "🡼 退出" : "⛶ 全螢幕";
     if (gameBtn) gameBtn.textContent = isFs ? "🡼" : "⛶";
   }
-
   function toggleFullscreen() {
     SFX.click();
-    const doc = document;
-    const el = document.documentElement;
+    const doc = document, el = document.documentElement;
     const isFs = !!(doc.fullscreenElement || doc.webkitFullscreenElement);
     if (!isFs) {
       const req = el.requestFullscreen || el.webkitRequestFullscreen;
-      if (req) {
-        Promise.resolve(req.call(el)).catch(() => {
-          showToast("目前瀏覽器不支援全螢幕，建議改用 Chrome／Safari 開啟");
-        });
-      } else {
-        showToast("目前瀏覽器不支援全螢幕，建議加入主畫面開啟");
-      }
+      if (req) Promise.resolve(req.call(el)).catch(() => showToast("目前瀏覽器不支援全螢幕"));
+      else showToast("目前瀏覽器不支援全螢幕");
     } else {
       const exit = doc.exitFullscreen || doc.webkitExitFullscreen;
       if (exit) Promise.resolve(exit.call(doc)).catch(() => {});
     }
   }
-
   $("btn-home-fullscreen").onclick = toggleFullscreen;
   $("btn-game-fullscreen").onclick = toggleFullscreen;
   document.addEventListener("fullscreenchange", updateFullscreenButtons);
   document.addEventListener("webkitfullscreenchange", updateFullscreenButtons);
 
-  $("btn-menu-restart").onclick = () => {
-    closeModal("modal-menu");
-    if (gameState) initGame(gameState.mode, { online: false });
-  };
-  $("btn-menu-home").onclick = () => {
-    closeModal("modal-menu");
-    clearInterval(turnTimerHandle);
-    switchScreen("screen-home");
-  };
-  $("btn-over-restart").onclick = () => {
-    closeModal("modal-gameover");
-    if (gameState) initGame(gameState.mode, { online: false });
-  };
-  $("btn-over-home").onclick = () => {
-    closeModal("modal-gameover");
-    switchScreen("screen-home");
-  };
+  $("btn-menu-restart").onclick = () => { closeModal("modal-menu"); if (gameState) initGame(gameState.mode, { online: false }); };
+  $("btn-menu-home").onclick = () => { closeModal("modal-menu"); clearInterval(turnTimerHandle); switchScreen("screen-home"); };
+  $("btn-over-restart").onclick = () => { closeModal("modal-gameover"); if (gameState) initGame(gameState.mode, { online: false }); };
+  $("btn-over-home").onclick = () => { closeModal("modal-gameover"); switchScreen("screen-home"); };
 
   document.querySelectorAll(".modal-close").forEach(btn => {
     btn.onclick = () => closeModal(btn.dataset.close);
   });
 
-  // 自動帶入邀請連結中的 ?room=XXXXXX
   const urlRoom = new URLSearchParams(location.search).get("room");
   if (urlRoom && /^\d{6}$/.test(urlRoom)) {
     $("join-code-input").value = urlRoom;
