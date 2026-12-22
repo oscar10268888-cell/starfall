@@ -1052,8 +1052,8 @@
           • <b>神界墨筆 (A23 / M09)</b>：最高優先級！自動排第一位浮現，消除攻擊屬性與即死／貫穿。<br>
           • <b>反射神器 (陰陽鏡 / 玄光魔鏡)</b>：將武器反彈給攻擊者，對方<b>仍可防禦</b>！<br>
           • <b>亂彈神器 (S08 八咫神鏡)</b>：隨機反彈給場上任一存活神明（含自己），對方<b>仍可防禦</b>！<br>
-          • <b>吸收神器 (A18 九蓮寶塔)</b>：完全吸收敵方任何攻擊傷害與屬性，轉化為強力武器收回手牌（<b>防禦後不抽牌</b>）！<br>
-          • <b>新異常狀態</b>（皆須造成傷害才附加）：<b>束縛</b>（攻擊減半 1 回合）、<b>灼燒</b>（回合結束扣 1 HP，3 回合可疊加）、<b>緩速</b>（1 回合無法使用武器）、<b>閃光</b>（防禦時只能使用 1 件防具）。
+          • <b>新異常狀態</b>（皆須造成傷害才附加）：<b>束縛</b>（攻擊減半 1 回合）、<b>灼燒</b>（回合結束扣 1 HP，3 回合可疊加）、<b>緩速</b>（1 回合無法使用武器）、<b>閃光</b>（防禦時只能使用 1 件防具）。<br>
+          • <b>增益狀態</b>：<b>毀滅</b>（自身造成的無屬性傷害 ×1.5 倍，持續 2 回合）。
         </div>
       </div>
     </div>
@@ -1283,7 +1283,8 @@
     { id: "N13", name: "殘暉照孤闕", type: "attack", elem: "light", power: 2, mp: 4, hitChance: 0.5, flash: 1, icon: "✨", desc: "4MP，50% 造成 2 光屬性傷害並附加閃光（防禦時只能使用一件防具）。" },
     { id: "N14", name: "澄明照劫灰", type: "buff", elem: "light", mp: 5, cleanseOne: true, icon: "🪞", desc: "5MP，可消除自身一個負面狀態。" },
     { id: "N15", name: "斷線離塵囂", type: "buff", elem: "none", mp: 15, cleanseAll: true, icon: "✂️", desc: "15MP，消除自身所有負面狀態。" },
-    { id: "N16", name: "殘火溫舊魂", type: "heal", elem: "fire", heal: 10, mp: 7, icon: "🕯️", desc: "7MP，回復 10 HP。" }
+    { id: "N16", name: "殘火溫舊魂", type: "heal", elem: "fire", heal: 10, mp: 7, icon: "🕯️", desc: "7MP，回復 10 HP。" },
+    { id: "N17", name: "毀滅劍碑", type: "buff", elem: "none", mp: 10, doom: 2, icon: "🪦", desc: "10MP，給自己附加【毀滅】（無屬性傷害 ×1.5 倍，持續 2 回合）。" }
   ];
 
   const RANDOM_NAMES = ["熾炎之主", "月詠神女", "蒼穹劍聖", "冥河渡者", "翡翠先知", "雷霆帝君", "星辰旅人", "暗影主教", "晨曦守望", "虛空法師"];
@@ -1364,7 +1365,7 @@
         id: pId, name: pName, team: cfg.teams[i], isAI,
         hp: 50, maxHp: 50, mp: 10, maxMp: 15,
         shield: 0, buffAtk: 0, poison: 0,
-        bind: 0, burns: [], slow: 0, flash: 0,
+        bind: 0, burns: [], slow: 0, flash: 0, doom: 0,
         usedThisTurn: 0, alive: true, hand
       });
     }
@@ -1680,6 +1681,7 @@
     }
     if (p.bind > 0) p.bind -= 1;
     if (p.slow > 0) p.slow -= 1;
+    if (p.doom > 0) p.doom -= 1;
     const target = findNextAlive(nextIdx, p.team);
     gameState.targetIdx = target >= 0 ? target : findNextAlive(nextIdx);
     gameState.phase = "attack";
@@ -1776,7 +1778,10 @@
       if (card.id === "U01") p.buffAtk += 5;
       if (card.atkBuff) p.buffAtk += card.atkBuff;
       if (card.shield) p.shield += card.shield;
-      if (card.cleanseAll) {
+      if (card.doom) {
+        p.doom = (p.doom || 0) + card.doom;
+        pushLog(`🪦 ${p.name} 施放「${card.name}」，獲得【毀滅】狀態（無屬性傷害 ×1.5，持續 ${p.doom} 回合）！`);
+      } else if (card.cleanseAll) {
         p.poison = 0; p.bind = 0; p.burns = []; p.slow = 0; p.flash = 0;
         pushLog(`✂️ ${p.name} 施放「${card.name}」，消除所有負面狀態！`);
       } else if (card.cleanseOne) {
@@ -1798,6 +1803,10 @@
 
     SFX.attack();
     let power = (card.power || 0) + (p.buffAtk || 0);
+    if (p.doom > 0 && card.elem === "none") {
+      power = Math.floor(power * 1.5);
+      pushLog(`🪦 【毀滅】加持！「${card.name}」無屬性傷害 ×1.5 倍！`);
+    }
     if (p.bind > 0) power = Math.floor(power / 2);
     p.buffAtk = 0;
     const defIdx = (targetIdx >= 0 && gameState.players[targetIdx]?.alive) ? targetIdx : findNextAlive(attackerIdx, p.team);
@@ -1972,7 +1981,7 @@
       if (card.type === "attack" || card.type === "direct") effectText = `攻${card.power}${card.poison ? "・毒" : card.bind ? "・束" : card.burn ? "・灼" : card.slow ? "・緩" : card.flash ? "・閃" : card.pierce ? "・貫" : ""}`;
       else if (card.type === "defense") effectText = card.absorb ? "吸收" : card.immuneAll ? "免疫" : `防${card.def}${card.ink ? "・消屬" : card.wildReflect ? "・亂彈" : card.reflect ? "・反射" : ""}`;
       else if (card.type === "heal") effectText = `${card.heal ? `回${card.heal}HP` : `回${card.mpGain}MP`}`;
-      else effectText = `${card.cleanseAll ? "全淨化" : card.cleanseOne ? "淨化" : card.shield ? `盾+${card.shield}` : card.draw ? `抽${card.draw}張` : "增益"}`;
+      else effectText = `${card.doom ? "毀滅×1.5" : card.cleanseAll ? "全淨化" : card.cleanseOne ? "淨化" : card.shield ? `盾+${card.shield}` : card.draw ? `抽${card.draw}張` : "增益"}`;
 
       const tile = document.createElement("div");
       tile.className = `card-tile ${catClass} ${isSelected ? "selected" : ""} ${unusable ? "disabled" : ""}`;
@@ -2274,7 +2283,7 @@
           <div class="bar-bg"><div class="bar-mp" style="width:${Math.min(100, (p.mp / 15) * 100)}%"></div></div>
         </div>
         <div style="font-size:11px;color:var(--text-muted);">
-          手牌 ${p.hand.length}・護盾 ${p.shield}${p.buffAtk ? `・攻+${p.buffAtk}` : ""}${p.poison ? `・☠️毒${p.poison}` : ""}${p.bind ? `・🪢束${p.bind}` : ""}${p.burns?.length ? `・🔥灼${p.burns.length}` : ""}${p.slow ? `・💧緩${p.slow}` : ""}${p.flash ? `・✨閃${p.flash}` : ""}
+          手牌 ${p.hand.length}・護盾 ${p.shield}${p.buffAtk ? `・攻+${p.buffAtk}` : ""}${p.doom ? `・🪦毀滅${p.doom}` : ""}${p.poison ? `・☠️毒${p.poison}` : ""}${p.bind ? `・🪢束${p.bind}` : ""}${p.burns?.length ? `・🔥灼${p.burns.length}` : ""}${p.slow ? `・💧緩${p.slow}` : ""}${p.flash ? `・✨閃${p.flash}` : ""}
         </div>
       </div>
     `).join("");
