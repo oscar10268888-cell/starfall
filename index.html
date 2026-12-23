@@ -1068,6 +1068,13 @@
           • <b>光屬性</b>：<b>無法被任何屬性</b>的防具防禦（僅<b>神界墨筆</b>或<b>黃沙掩舊碑</b>可應對）。
         </div>
         <div class="rule-section">
+          <h4>🦠 四階疾病惡化鏈（回合結束結算；重複染病向下一階惡化）</h4>
+          1. <b>🤧 感冒（Cold）</b>：每回合自動損失 1 HP。<br>
+          2. <b>🤒 發燒（Fever）</b>：每回合自動損失 3 HP。<br>
+          3. <b>👹 地獄病（Hell）</b>：每回合自動損失 5 HP。<br>
+          4. <b>👼 天國病（Heaven）</b>：每回合 90% 機率回復 5 HP，10% 機率直接升天即死；若<b>再次染病則直接死亡</b>。
+        </div>
+        <div class="rule-section">
           <h4>✨ 特殊防具與新異常狀態</h4>
           • <b>神界墨筆 (A23 / M09)</b>：最高優先級！自動排第一位浮現，消除攻擊屬性與即死／貫穿。<br>
           • <b>反射神器 (陰陽鏡 / 玄光魔鏡)</b>：將武器反彈給攻擊者，對方<b>仍可防禦</b>！<br>
@@ -1128,6 +1135,52 @@
         <button class="modal-close" data-close="modal-card-detail">×</button>
       </div>
       <div id="detail-card-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= 轉換神器視窗 ================= -->
+  <div id="modal-convert" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>⚗️ 陰陽轉換爐</h3>
+        <button class="modal-close" data-close="modal-convert">×</button>
+      </div>
+      <div class="modal-body" style="gap:12px;">
+        <div id="convert-current-info" style="font-size:12px;color:var(--text-muted);text-align:center;"></div>
+        <div class="chip-row" style="justify-content:center;">
+          <button type="button" class="chip active" id="btn-conv-hp2mp">HP ➜ MP</button>
+          <button type="button" class="chip" id="btn-conv-mp2hp">MP ➜ HP</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;padding:6px 4px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gold-bright);">
+            <span id="convert-label">轉換數量</span>
+            <span id="convert-max-hint" style="color:var(--text-muted);">上限 0</span>
+          </div>
+          <input id="convert-range" type="range" min="1" max="1" value="1" style="width:100%;accent-color:#e5be6b;" />
+          <div style="display:flex;align-items:center;gap:8px;justify-content:center;">
+            <input id="convert-num-input" class="input-gold" type="number" min="1" value="1" style="max-width:110px;text-align:center;" />
+            <span id="convert-preview" style="font-size:12px;color:var(--gold-bright);font-weight:700;"></span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button id="btn-convert-confirm" class="btn-gold" style="flex:1;padding:10px;">確認轉換</button>
+        <button id="btn-convert-cancel" class="btn-dark" style="flex:1;padding:10px;">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 命運轉盤轉交視窗 ================= -->
+  <div id="modal-wheel-pass" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>🎡 命運轉盤：安全過關！</h3>
+        <button class="modal-close" data-close="modal-wheel-pass">×</button>
+      </div>
+      <div class="modal-body" style="gap:10px;">
+        <div id="wheel-pass-info" style="font-size:12px;color:var(--text-muted);line-height:1.6;"></div>
+        <div id="wheel-pass-targets" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
     </div>
   </div>
 
@@ -1195,8 +1248,67 @@
   };
 
   /* =========================================================
-   * 2. 元素屬性相剋與卡牌資料庫
+   * 2. 元素屬性相剋、疾病惡化鏈與卡牌資料庫
    * ========================================================= */
+  const DISEASE_META = {
+    1: { key: "cold", name: "感冒", icon: "🤧" },
+    2: { key: "fever", name: "發燒", icon: "🤒" },
+    3: { key: "hell", name: "地獄病", icon: "👹" },
+    4: { key: "heaven", name: "天國病", icon: "👼" }
+  };
+
+  function inflictDisease(player) {
+    if (!player || !player.alive) return;
+    const cur = player.disease || 0;
+    if (cur === 0) {
+      player.disease = 1;
+      pushLog(`🤧 ${player.name} 染上了【感冒】（每回合結束 -1 HP）！`);
+    } else if (cur === 1) {
+      player.disease = 2;
+      pushLog(`🤒 ${player.name} 病情惡化為【發燒】（每回合結束 -3 HP）！`);
+    } else if (cur === 2) {
+      player.disease = 3;
+      pushLog(`👹 ${player.name} 病情惡化為【地獄病】（每回合結束 -5 HP）！`);
+    } else if (cur === 3) {
+      player.disease = 4;
+      pushLog(`👼 ${player.name} 病情惡化為【天國病】（90% +5 HP，10% 升天即死；再染病直接死亡）！`);
+    } else {
+      player.hp = 0;
+      player.alive = false;
+      pushLog(`👼💀 ${player.name} 在【天國病】狀態下再次染病，直接升天死亡！`);
+    }
+  }
+
+  function resolveDiseaseAtTurnEnd(player) {
+    if (!player || !player.alive || !player.disease) return false;
+    const stage = player.disease;
+    if (stage === 1) {
+      player.hp = Math.max(0, player.hp - 1);
+      pushLog(`🤧 ${player.name} 【感冒】發作，回合結束損失 1 HP（剩餘 HP ${player.hp}）。`);
+    } else if (stage === 2) {
+      player.hp = Math.max(0, player.hp - 3);
+      pushLog(`🤒 ${player.name} 【發燒】發作，回合結束損失 3 HP（剩餘 HP ${player.hp}）。`);
+    } else if (stage === 3) {
+      player.hp = Math.max(0, player.hp - 5);
+      pushLog(`👹 ${player.name} 【地獄病】發作，回合結束損失 5 HP（剩餘 HP ${player.hp}）。`);
+    } else if (stage === 4) {
+      if (Math.random() < 0.1) {
+        player.hp = 0;
+        player.alive = false;
+        pushLog(`👼💀 ${player.name} 的【天國病】觸發 10% 升天，直接即死！`);
+        return true;
+      } else {
+        player.hp += 5;
+        pushLog(`👼✨ ${player.name} 的【天國病】觸發 90% 恩典，回復 5 HP（目前 HP ${player.hp}）。`);
+      }
+    }
+    if (player.hp <= 0) {
+      player.alive = false;
+      return true;
+    }
+    return false;
+  }
+
   const ELEM_META = {
     none: { label: "無", icon: "✦", color: "#d8d0c5" },
     metal: { label: "金", icon: "🪙", color: "#ffd966" },
@@ -1217,12 +1329,12 @@
     metal: "fire"
   };
 
-  function canDefendElement(atkElem, defCard) {
+  function canDefendElement(atkElem, defCard, defendableLight = false) {
     if (!defCard || defCard.type !== "defense") return false;
     // 特殊防具不受屬性限制
     if (defCard.ink || defCard.absorb || defCard.reflect || defCard.wildReflect || defCard.immuneAll) return true;
-    // 光屬性無視所有一般防具
-    if (atkElem === "light") return false;
+    // 光屬性預設無視所有一般防具
+    if (atkElem === "light") return !!defendableLight;
     // 無屬性與暗屬性攻擊：所有防具皆可防禦
     if (!atkElem || atkElem === "none" || atkElem === "dark") return true;
     // 五行屬性攻擊：僅能被剋制它的防具防禦（無屬性防具無法防禦屬性攻擊）
@@ -1287,7 +1399,8 @@
     // 道具與輔助
     U01: "史詩", U02: "史詩", U03: "史詩", U06: "史詩", U07: "神話",
     U08: "神話", U09: "傳奇", U10: "傳奇", U11: "神話", U12: "傳奇",
-    U13: "超凡",
+    U13: "超凡", U14: "傳奇", U15: "超凡", U16: "超凡", U17: "超凡",
+    U18: "超凡", U19: "超凡",
     // 法術
     N01: "法術", N02: "法術", N03: "法術", N04: "法術", N05: "法術",
     N06: "法術", N07: "法術", N08: "法術", N09: "法術", N10: "法術",
@@ -1304,32 +1417,32 @@
     { id: "W05", name: "厚土戰斧", type: "attack", elem: "earth", power: 6, mp: 0, icon: "🪓", desc: "土屬性攻擊，造成 6 點傷害。" },
     { id: "W06", name: "太陽聖槍", type: "attack", elem: "light", power: 7, mp: 0, icon: "🌟", pierce: true, desc: "光屬性貫穿攻擊（無視一般防具），造成 7 點傷害。" },
     { id: "W07", name: "深淵鐮刀", type: "attack", elem: "dark", power: 5, mp: 0, icon: "⚰️", desc: "暗屬性攻擊，造成 5 點傷害；造成暗傷亦立即死亡。" },
-    { id: "W08", name: "烈焰重鎚", type: "attack", elem: "fire", power: 9, mp: 0, icon: "🔨", desc: "強力火屬性攻擊，造成 9 點傷害。" },
-    { id: "W09", name: "潮汐三叉戟", type: "attack", elem: "water", power: 8, mp: 0, icon: "🌊", desc: "水屬性攻擊，造成 8 點傷害。" },
+    { id: "W08", name: "烈焰重鎚", type: "attack", elem: "fire", power: 9, mp: 0, icon: "🌋", desc: "強力火屬性攻擊，造成 9 點傷害。" },
+    { id: "W09", name: "潮汐三叉戟", type: "attack", elem: "water", power: 8, mp: 0, icon: "🦈", desc: "水屬性攻擊，造成 8 點傷害。" },
     { id: "W10", name: "聖光審判劍", type: "attack", elem: "light", power: 10, mp: 0, icon: "⚡", pierce: true, desc: "高階光屬性貫穿攻擊（無視一般防具）。" },
-    { id: "W11", name: "冥界喪鐘", type: "attack", elem: "dark", power: 6, mp: 0, icon: "🔔", desc: "暗屬性兵器，造成 6 點傷害；造成暗傷亦立即死亡。" },
+    { id: "W11", name: "冥界喪鐘", type: "attack", elem: "dark", power: 6, mp: 0, icon: "💀", desc: "暗屬性兵器，造成 6 點傷害；造成暗傷亦立即死亡。" },
     { id: "W12", name: "星辰巨斧", type: "attack", elem: "none", power: 11, mp: 0, icon: "💫", desc: "無屬性重擊，造成 11 點高額傷害。" },
-    { id: "W13", name: "熾炎長矛", type: "attack", elem: "fire", power: 8, mp: 0, icon: "🔥", desc: "火屬性長矛，造成 8 點傷害。" },
+    { id: "W13", name: "熾炎長矛", type: "attack", elem: "fire", power: 8, mp: 0, icon: "☄️", desc: "火屬性長矛，造成 8 點傷害。" },
     { id: "W14", name: "貫穿長槍", type: "attack", elem: "none", power: 7, mp: 0, icon: "📌", pierce: true, desc: "貫穿攻擊（無視一般防具 2 點防禦），造成 7 點傷害。" },
     { id: "W15", name: "世界樹之杖", type: "attack", elem: "wood", power: 8, mp: 0, icon: "🌳", desc: "蘊含生機的木屬性法杖，造成 8 點傷害。" },
-    { id: "W16", name: "地震巨棒", type: "attack", elem: "earth", power: 10, mp: 0, icon: "🪨", desc: "土屬性重型武器，造成 10 點傷害。" },
+    { id: "W16", name: "地震巨棒", type: "attack", elem: "earth", power: 10, mp: 0, icon: "🏔️", desc: "土屬性重型武器，造成 10 點傷害。" },
     { id: "W17", name: "霜雪雙刃", type: "attack", elem: "water", power: 9, mp: 0, icon: "❄️", desc: "水屬性雙刃，造成 9 點傷害。" },
-    { id: "W18", name: "劇毒魔刃", type: "attack", elem: "dark", power: 5, mp: 0, icon: "🗡️", poison: 2, desc: "暗屬性魔刃，造成 5 點傷害並附加中毒 2 回合。" },
-    { id: "W19", name: "曙光魔弓", type: "attack", elem: "light", power: 8, mp: 0, icon: "🏹", pierce: true, desc: "光屬性貫穿攻擊（無視一般防具），造成 8 點傷害。" },
+    { id: "W18", name: "劇毒魔刃", type: "attack", elem: "dark", power: 5, mp: 0, icon: "🦂", poison: 2, desc: "暗屬性魔刃，造成 5 點傷害並附加中毒 2 回合。" },
+    { id: "W19", name: "曙光魔弓", type: "attack", elem: "light", power: 8, mp: 0, icon: "🎯", pierce: true, desc: "光屬性貫穿攻擊（無視一般防具），造成 8 點傷害。" },
     { id: "W20", name: "混沌魔眼", type: "attack", elem: "dark", power: 7, mp: 0, icon: "👁️", desc: "暗屬性兵器，造成 7 點傷害；造成暗傷亦立即死亡。" },
     { id: "W21", name: "木棒", type: "attack", elem: "none", power: 2, mp: 0, icon: "🪵", desc: "無屬性基礎武器，造成 2 點傷害。" },
     { id: "W22", name: "短匕首", type: "attack", elem: "none", power: 3, mp: 0, icon: "🔪", desc: "無屬性基礎武器，造成 3 點傷害。" },
     { id: "W23", name: "長棍", type: "attack", elem: "none", power: 4, mp: 0, icon: "🦯", desc: "無屬性武器，造成 4 點傷害。" },
-    { id: "W24", name: "青銅劍", type: "attack", elem: "none", power: 5, mp: 0, icon: "⚔️", desc: "無屬性武器，造成 5 點傷害。" },
-    { id: "W25", name: "鐵矛", type: "attack", elem: "none", power: 6, mp: 0, icon: "🔱", desc: "無屬性武器，造成 6 點傷害。" },
-    { id: "W26", name: "雙手大劍", type: "attack", elem: "none", power: 7, mp: 0, icon: "🗡️", desc: "無屬性武器，造成 7 點傷害。" },
-    { id: "W27", name: "戰鎚", type: "attack", elem: "none", power: 8, mp: 0, icon: "🔨", desc: "無屬性重武器，造成 8 點傷害。" },
-    { id: "W28", name: "鋼製長刀", type: "attack", elem: "none", power: 9, mp: 0, icon: "🔪", desc: "無屬性武器，造成 9 點傷害。" },
-    { id: "W29", name: "重型戰斧", type: "attack", elem: "none", power: 10, mp: 0, icon: "🪓", desc: "無屬性重武器，造成 10 點傷害。" },
-    { id: "W30", name: "霸王巨劍", type: "attack", elem: "none", power: 12, mp: 0, icon: "⚔️", desc: "無屬性強力武器，造成 12 點傷害。" },
+    { id: "W24", name: "青銅劍", type: "attack", elem: "none", power: 5, mp: 0, icon: "🤺", desc: "無屬性武器，造成 5 點傷害。" },
+    { id: "W25", name: "鐵矛", type: "attack", elem: "none", power: 6, mp: 0, icon: "📍", desc: "無屬性武器，造成 6 點傷害。" },
+    { id: "W26", name: "雙手大劍", type: "attack", elem: "none", power: 7, mp: 0, icon: "📏", desc: "無屬性武器，造成 7 點傷害。" },
+    { id: "W27", name: "戰鎚", type: "attack", elem: "none", power: 8, mp: 0, icon: "⚒️", desc: "無屬性重武器，造成 8 點傷害。" },
+    { id: "W28", name: "鋼製長刀", type: "attack", elem: "none", power: 9, mp: 0, icon: "🪒", desc: "無屬性武器，造成 9 點傷害。" },
+    { id: "W29", name: "重型戰斧", type: "attack", elem: "none", power: 10, mp: 0, icon: "⛏️", desc: "無屬性重武器，造成 10 點傷害。" },
+    { id: "W30", name: "霸王巨劍", type: "attack", elem: "none", power: 12, mp: 0, icon: "👑", desc: "無屬性強力武器，造成 12 點傷害。" },
 
     // 防具
-    { id: "A01", name: "木盾", type: "defense", elem: "none", def: 4, mp: 0, icon: "🛡️", desc: "無屬性防具，格擋 4 點傷害（僅能防禦無屬性/暗屬性）。" },
+    { id: "A01", name: "木盾", type: "defense", elem: "none", def: 4, mp: 0, icon: "🪵", desc: "無屬性防具，格擋 4 點傷害（僅能防禦無屬性/暗屬性）。" },
     { id: "A02", name: "炎紋甲", type: "defense", elem: "fire", def: 6, mp: 0, icon: "🦺", desc: "火屬性防具，格擋 6 點傷害（剋制金）。" },
     { id: "A03", name: "水靈披風", type: "defense", elem: "water", def: 6, mp: 0, icon: "🧣", desc: "水屬性防具，格擋 6 點傷害（剋制火）。" },
     { id: "A04", name: "森羅葉盾", type: "defense", elem: "wood", def: 6, mp: 0, icon: "🍃", desc: "木屬性防具，格擋 6 點傷害（剋制土）。" },
@@ -1339,32 +1452,32 @@
     { id: "A08", name: "玄武巨盾", type: "defense", elem: "earth", def: 10, mp: 0, icon: "🐢", desc: "強力土屬性防具，格擋 10 點傷害（剋制水）。" },
     { id: "A09", name: "熾天使翼", type: "defense", elem: "light", def: 9, mp: 0, icon: "🪽", desc: "高階光屬性防具，格擋 9 點傷害。" },
     { id: "A10", name: "龍鱗胸甲", type: "defense", elem: "fire", def: 10, mp: 0, icon: "🐉", desc: "高階火屬性防具，格擋 10 點傷害（剋制金）。" },
-    { id: "A11", name: "翡翠藤盾", type: "defense", elem: "wood", def: 8, mp: 0, icon: "🌿", desc: "木屬性防具，格擋 8 點傷害（剋制土）。" },
+    { id: "A11", name: "翡翠藤盾", type: "defense", elem: "wood", def: 8, mp: 0, icon: "🍀", desc: "木屬性防具，格擋 8 點傷害（剋制土）。" },
     { id: "A12", name: "玄冰鎧", type: "defense", elem: "water", def: 9, mp: 0, icon: "🧊", desc: "水屬性防具，格擋 9 點傷害（剋制火）。" },
     { id: "A13", name: "聖潔禮服", type: "defense", elem: "light", def: 8, mp: 0, icon: "🤍", purify: true, desc: "光屬性防具，淨化異常狀態並格擋 8 點傷害（可抵禦暗屬性致死規則）。" },
     { id: "A14", name: "永夜護盾", type: "defense", elem: "dark", def: 8, mp: 0, icon: "🌑", desc: "暗屬性防具，格擋 8 點傷害。" },
-    { id: "A15", name: "蓮華衣", type: "defense", elem: "wood", def: 7, mp: 0, icon: "🪷", lotus: true, desc: "防禦時回復 2 點 MP，並格擋 7 點傷害（剋制土）。" },
+    { id: "A15", name: "蓮華衣", type: "defense", elem: "wood", def: 7, mp: 0, icon: "🌸", lotus: true, desc: "防禦時回復 2 點 MP，並格擋 7 點傷害（剋制土）。" },
     { id: "A16", name: "大地之壁", type: "defense", elem: "earth", def: 11, mp: 0, icon: "⛰️", desc: "強力土屬性防具，格擋 11 點傷害（剋制水）。" },
     { id: "A17", name: "鎖子銀甲", type: "defense", elem: "metal", def: 9, mp: 0, icon: "⛓️", desc: "金屬性防具，格擋 9 點傷害（剋制木）。" },
-    { id: "A18", name: "九蓮寶塔", type: "defense", elem: "none", def: 0, mp: 0, icon: "🔮", absorb: true, noDrawOnDefend: true, desc: "【特・吸收・傳說】完全吸收敵方任何攻擊傷害與屬性，轉化為強力武器收回手牌（防禦後不抽牌）！" },
-    { id: "A19", name: "黃金聖盾", type: "defense", elem: "metal", def: 12, mp: 0, icon: "🛡️", desc: "高階金屬性防具，格擋 12 點傷害（剋制木）。" },
+    { id: "A18", name: "九蓮寶塔", type: "defense", elem: "none", def: 0, mp: 0, icon: "🛕", absorb: true, noDrawOnDefend: true, desc: "【特・吸收・傳說】完全吸收敵方任何攻擊傷害與屬性，轉化為強力武器收回手牌（防禦後不抽牌）！" },
+    { id: "A19", name: "黃金聖盾", type: "defense", elem: "metal", def: 12, mp: 0, icon: "🥇", desc: "高階金屬性防具，格擋 12 點傷害（剋制木）。" },
     { id: "A20", name: "布衣", type: "defense", elem: "none", def: 2, mp: 0, icon: "👕", desc: "無屬性基礎防具，格擋 2 點傷害。" },
     { id: "A21", name: "皮甲", type: "defense", elem: "none", def: 3, mp: 0, icon: "🧥", desc: "無屬性基礎防具，格擋 3 點傷害。" },
-    { id: "A22", name: "硬木盾", type: "defense", elem: "none", def: 5, mp: 0, icon: "🛡️", desc: "無屬性防具，格擋 5 點傷害。" },
-    { id: "A24", name: "青銅護胸", type: "defense", elem: "none", def: 6, mp: 0, icon: "🦺", desc: "無屬性防具，格擋 6 點傷害。" },
-    { id: "A25", name: "鐵製圓盾", type: "defense", elem: "none", def: 7, mp: 0, icon: "🛡️", desc: "無屬性防具，格擋 7 點傷害。" },
-    { id: "A26", name: "精鐵半身甲", type: "defense", elem: "none", def: 8, mp: 0, icon: "🦺", desc: "無屬性防具，格擋 8 點傷害。" },
+    { id: "A22", name: "硬木盾", type: "defense", elem: "none", def: 5, mp: 0, icon: "🚪", desc: "無屬性防具，格擋 5 點傷害。" },
+    { id: "A24", name: "青銅護胸", type: "defense", elem: "none", def: 6, mp: 0, icon: "🥉", desc: "無屬性防具，格擋 6 點傷害。" },
+    { id: "A25", name: "鐵製圓盾", type: "defense", elem: "none", def: 7, mp: 0, icon: "⚙️", desc: "無屬性防具，格擋 7 點傷害。" },
+    { id: "A26", name: "精鐵半身甲", type: "defense", elem: "none", def: 8, mp: 0, icon: "🦾", desc: "無屬性防具，格擋 8 點傷害。" },
     { id: "A27", name: "塔盾", type: "defense", elem: "none", def: 9, mp: 0, icon: "🛡️", desc: "無屬性重盾，格擋 9 點傷害。" },
-    { id: "A28", name: "騎士全身甲", type: "defense", elem: "none", def: 10, mp: 0, icon: "🛡️", desc: "無屬性重甲，格擋 10 點傷害。" },
-    { id: "A29", name: "重裝壁壘盾", type: "defense", elem: "none", def: 11, mp: 0, icon: "🛡️", desc: "無屬性重盾，格擋 11 點傷害。" },
+    { id: "A28", name: "騎士全身甲", type: "defense", elem: "none", def: 10, mp: 0, icon: "🪖", desc: "無屬性重甲，格擋 10 點傷害。" },
+    { id: "A29", name: "重裝壁壘盾", type: "defense", elem: "none", def: 11, mp: 0, icon: "🚧", desc: "無屬性重盾，格擋 11 點傷害。" },
     { id: "A30", name: "鋼鐵堡壘鎧", type: "defense", elem: "none", def: 12, mp: 0, icon: "🏰", desc: "無屬性強力防具，格擋 12 點傷害。" },
 
     // 特殊防具 / 最高優先級神界墨筆
     { id: "A23", name: "神界墨筆", type: "defense", elem: "none", def: 2, mp: 0, icon: "🖌️", ink: true, priority: 100, desc: "【最高優先級】防守結算時自動排在第一位浮現，立刻消除攻擊屬性（轉為無屬性）並格擋 2 點傷害！" },
     { id: "M09", name: "神界墨筆·真跡", type: "defense", elem: "none", def: 5, mp: 0, icon: "✒️", ink: true, priority: 110, desc: "【最高優先級】真跡神筆，優先於所有防具浮現，消除攻擊屬性、解除貫穿效果並格擋 5 點傷害！" },
     { id: "S01", name: "九蓮玉座", type: "defense", elem: "light", def: 10, mp: 0, icon: "🪷", lotus: true, purify: true, desc: "防禦時回復 2 MP、淨化異常狀態，格擋 10 點傷害（可抵禦暗屬性致死規則）。" },
-    { id: "S02", name: "陰陽鏡", type: "defense", elem: "none", def: 3, mp: 0, icon: "🪞", reflect: true, desc: "【反射】將本次攻擊的武器反彈給攻擊者（對方仍可防禦）！" },
-    { id: "S03", name: "太陽護身", type: "defense", elem: "light", def: 6, mp: 0, icon: "☀️", purify: true, desc: "淨化自身所有異常狀態，格擋 6 點傷害（可抵禦暗屬性致死規則）。" },
+    { id: "S02", name: "陰陽鏡", type: "defense", elem: "none", def: 3, mp: 0, icon: "☯️", reflect: true, desc: "【反射】將本次攻擊的武器反彈給攻擊者（對方仍可防禦）！" },
+    { id: "S03", name: "太陽護身", type: "defense", elem: "light", def: 6, mp: 0, icon: "🌞", purify: true, desc: "淨化自身所有異常狀態，格擋 6 點傷害（可抵禦暗屬性致死規則）。" },
     { id: "S04", name: "精靈玩偶", type: "defense", elem: "wood", def: 12, mp: 0, icon: "🪆", desc: "替身人偶，可強力抵銷 12 點傷害（剋制土）。" },
     { id: "S05", name: "玄光魔鏡", type: "defense", elem: "light", def: 4, mp: 0, icon: "🔮", reflect: true, desc: "【反射】將本次攻擊的武器反彈給攻擊者（對方仍可防禦）！" },
     { id: "S06", name: "朱雀羽衣", type: "defense", elem: "fire", def: 11, mp: 0, icon: "🦚", desc: "火屬性傳說防具，格擋 11 點傷害（剋制金）。" },
@@ -1385,6 +1498,12 @@
     { id: "U11", name: "狂戰藥劑", type: "buff", elem: "fire", mp: 0, atkBuff: 8, icon: "🧴", desc: "使下一張攻擊牌傷害 +8！" },
     { id: "U12", name: "鳳凰羽", type: "heal", elem: "fire", heal: 18, mp: 0, icon: "🪶", desc: "大幅回復 18 點 HP。" },
     { id: "U13", name: "賢者之石", type: "heal", elem: "earth", heal: 15, mpGain: 8, mp: 0, icon: "🪨", desc: "回復 15 點 HP 與 8 點 MP。" },
+    { id: "U14", name: "陰陽轉換爐", type: "buff", elem: "none", mp: 0, convert: true, icon: "⚗️", desc: "【傳奇】可將自身任意數量的 HP 轉換為 MP，或將 MP 轉換為 HP（HP 至少保留 1 點）。" },
+    { id: "U15", name: "命運轉盤", type: "buff", elem: "none", mp: 0, wheel: true, uses: 0, icon: "🎡", desc: "【超凡】測試運氣神器！第 1 次 1/6 機率受到 50 點傷害，第 2 次 1/5，以此類推。握在手上時，回合結束會受到已使用次數的傷害。使用後可補抽 1 張牌；若未命中，可選擇將它交給場上任一人，或繼續保留。" },
+    { id: "U16", name: "禁忌之錘", type: "attack", elem: "light", power: 30, mp: 0, icon: "🔨", forbiddenHammer: true, defendableLight: false, desc: "【超凡】隨機對一名存活玩家造成 30 點光傷害（不可用一般防具防禦，僅神界墨筆 / 黃沙掩舊碑可應對）。若場上有人持有「禁忌之盆」，則必定打中持有者，且傷害改為 99。" },
+    { id: "U17", name: "禁忌之盆", type: "buff", elem: "none", mp: 0, icon: "🛁", forbiddenBasin: true, desc: "【超凡】被動雜物：持有者必定被「禁忌之錘」打中，且傷害改為 99。" },
+    { id: "U18", name: "命運繩", type: "buff", elem: "none", mp: 0, icon: "🪢", fateRope: true, desc: "【超凡】使用後隨機挑取以下 8 種效果之一執行（機率皆相同），顯示招式名稱與效果 3 秒：1.暖流(+50HP) 2.雷神之錘(隨機1人50光傷) 3.冥神鐮刀(敵方75%受50暗傷) 4.黃河之水天上來(+50MP) 5.千金散盡還復來(金錢全數轉移至自己手中) 6.發燒(所有人染病／疾病惡化一階) 7.耶穌的神明廳(所有人神器換新) 8.春宵苦短日高起，從此君王不早朝(3回合無法攻擊，如受到傷害可以防禦)。" },
+    { id: "U19", name: "機會繩", type: "buff", elem: "none", mp: 0, icon: "🎗️", chanceRope: true, desc: "【超凡】系統幫忙隨機指定場上另一名存活玩家，與他互換 HP 以及 MP。" },
 
     // 新增 17 張法術
     { id: "N01", name: "滄浪輓歌", type: "attack", elem: "water", power: 20, mp: 10, hitChance: 0.6, icon: "🌊", desc: "10MP，60% 機率造成 20 水傷害。" },
@@ -1395,7 +1514,7 @@
     { id: "N06", name: "千藤葬古陵", type: "attack", elem: "wood", power: 10, mp: 10, bind: 1, icon: "🪢", desc: "10MP，造成 10 木傷害並附加束縛（攻擊減半，向下取整，持續 1 回合）。" },
     { id: "N07", name: "幽燈引荒魂", type: "attack", elem: "fire", power: 2, mp: 3, burn: 3, icon: "🏮", desc: "3MP，造成 2 火傷害並附加灼燒（持續 3 回合，回合結束受到 1 點傷害，可疊加）。" },
     { id: "N08", name: "黃沙掩舊碑", type: "defense", elem: "earth", def: 0, mp: 12, immuneAll: true, icon: "🏜️", desc: "防禦階段消耗 12MP，完全免疫本次傷害（可防禦光屬性）。" },
-    { id: "N09", name: "地脈哀鳴", type: "attack", elem: "earth", power: 5, mp: 3, icon: "🪨", desc: "3MP，造成 5 土傷害。" },
+    { id: "N09", name: "地脈哀鳴", type: "attack", elem: "earth", power: 5, mp: 3, icon: "🌋", desc: "3MP，造成 5 土傷害。" },
     { id: "N10", name: "斷鐘鳴寂", type: "attack", elem: "metal", power: 25, mp: 15, icon: "🔔", desc: "15MP，造成 25 金傷害。" },
     { id: "N11", name: "弱水沉星", type: "attack", elem: "water", power: 5, mp: 10, slow: 1, icon: "💧", desc: "10MP，造成 5 水傷害並附加緩速（持續 1 回合，無法使用武器）。" },
     { id: "N12", name: "白晝葬長夜", type: "attack", elem: "light", power: 20, mp: 20, icon: "☀️", desc: "20MP，造成 20 光傷害（光屬性無視一般防具）。" },
@@ -1444,6 +1563,8 @@
   let isOnlineMatch = false;
   let startFfaCount = 4;
   let codexFilter = "all";
+  let pendingConvert = null; // { playerIdx, cardIdx, card, mode: 'hp2mp' | 'mp2hp' }
+  let pendingWheelPass = null; // { playerIdx, card }
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   function showToast(msg) {
@@ -1560,7 +1681,7 @@
         id: pId, name: pName, team: cfg.teams[i], isAI,
         hp: 50, maxHp: 50, mp: 10, maxMp: 15,
         shield: 0, buffAtk: 0, poison: 0,
-        bind: 0, burns: [], slow: 0, flash: 0, doom: 0,
+        bind: 0, burns: [], slow: 0, flash: 0, doom: 0, disease: 0, noAttack: 0,
         usedThisTurn: 0, alive: true, hand
       });
     }
@@ -1737,7 +1858,7 @@
       }
 
       if (card.lotus) defender.mp += 2;
-      if (card.purify) { defender.poison = 0; defender.bind = 0; defender.burns = []; defender.slow = 0; defender.flash = 0; nullifyInstakill = true; }
+      if (card.purify) { defender.poison = 0; defender.bind = 0; defender.burns = []; defender.slow = 0; defender.flash = 0; defender.disease = 0; nullifyInstakill = true; }
       if (card.elem === "light") nullifyInstakill = true;
       if (card.immuneAll) nullifyInstakill = true;
       if (card.absorb) { isAbsorbed = true; absorbCardName = card.name; }
@@ -1746,7 +1867,7 @@
       else if (card.reflect) { isReflected = true; reflectCardName = card.name; }
 
       defElems.push(card.elem || "none");
-      if (canDefendElement(atk.elem, card)) {
+      if (canDefendElement(atk.elem, card, atk.defendableLight)) {
         totalDef += card.def || 0;
       } else if (!isInk && atk.elem !== "light" && (card.def || 0) > 0) {
         const emAtk = ELEM_META[atk.elem] || ELEM_META.none;
@@ -1812,7 +1933,7 @@
       if (!hitPassed) {
         pushLog(`💨 ${attacker.name} 的「${atk.card.name}」未命中！`);
       } else {
-        const appliedDef = atk.elem === "light" ? 0 : totalDef;
+        const appliedDef = (atk.elem === "light" && !atk.defendableLight) ? 0 : totalDef;
         const effectiveDef = appliedDef + defender.shield - (atk.pierce ? 2 : 0);
         finalDmg = Math.max(0, atk.power - Math.max(0, effectiveDef));
         if (defender.shield > 0 && atk.power > 0) {
@@ -1838,7 +1959,7 @@
         }
       }
       if (defender.hp <= 0) defender.alive = false;
-      if (atk.elem === "light") {
+      if (atk.elem === "light" && !atk.defendableLight) {
         pushLog(`✨ 光屬性無法被任何防具防禦！${attacker.name} 對 ${defender.name} 造成 ${finalDmg} 點傷害！`);
       } else if (hitPassed) {
         pushLog(`⚔ ${attacker.name} 造成 ${finalDmg} 點傷害（有效防禦 ${totalDef}），${defender.name} 剩餘 HP ${defender.hp}。`);
@@ -1880,6 +2001,27 @@
     setAttackSummary(null);
     setDefenseSummary(null);
 
+    // 結算「命運轉盤」握在手上的回合結束傷害
+    const endingPlayer = gameState.players[gameState.activeIdx];
+    if (endingPlayer && endingPlayer.alive) {
+      let wheelDmg = 0;
+      endingPlayer.hand.forEach(c => {
+        if (c.wheel && (c.uses || 0) > 0) wheelDmg += c.uses;
+      });
+      if (wheelDmg > 0) {
+        endingPlayer.hp = Math.max(0, endingPlayer.hp - wheelDmg);
+        pushLog(`🎡 ${endingPlayer.name} 手持【命運轉盤】，回合結束受到 ${wheelDmg} 點傷害！`);
+        if (endingPlayer.hp <= 0) {
+          endingPlayer.alive = false;
+          if (checkVictory()) return;
+        }
+      }
+      // 結算四階疾病惡化鏈（回合結束結算）
+      if (resolveDiseaseAtTurnEnd(endingPlayer)) {
+        if (checkVictory()) return;
+      }
+    }
+
     const nextIdx = findNextAlive(gameState.activeIdx);
     if (nextIdx === -1) return;
     gameState.activeIdx = nextIdx;
@@ -1891,13 +2033,7 @@
       pushLog(`☠️ ${p.name} 中毒發作，受到 2 點傷害！`);
       if (p.hp <= 0) { p.alive = false; if (checkVictory()) return; return advanceTurn(); }
     }
-    if (p.burns && p.burns.length > 0) {
-      const burnDmg = p.burns.length;
-      p.hp = Math.max(0, p.hp - burnDmg);
-      p.burns = p.burns.map(r => r - 1).filter(r => r > 0);
-      pushLog(`🔥 ${p.name} 灼燒發作，受到 ${burnDmg} 點傷害！`);
-      if (p.hp <= 0) { p.alive = false; if (checkVictory()) return; return advanceTurn(); }
-    }
+    if (p.noAttack > 0) p.noAttack -= 1;
     if (p.bind > 0) p.bind -= 1;
     if (p.slow > 0) p.slow -= 1;
     if (p.doom > 0) p.doom -= 1;
@@ -1942,9 +2078,22 @@
       const p = gameState.players[myIdx];
       const card = p.hand[selectedIndices[0]];
       if (!card) return;
+      if (card.forbiddenBasin) { showToast("「禁忌之盆」為被動雜物，無法主動打出！"); return; }
       if (card.type === "defense") { showToast("攻擊階段不能主動打出防具牌！"); return; }
+      if (p.noAttack > 0 && (card.type === "attack" || card.type === "direct")) { showToast("處於【不早朝】狀態，3 回合內無法攻擊！"); return; }
       if (p.slow > 0 && card.type === "attack") { showToast("處於【緩速】狀態，無法使用武器！"); return; }
       if ((card.mp || 0) > p.mp) { showToast("MP 不足！"); return; }
+      if (card.convert) {
+        openConvertModal(myIdx, selectedIndices[0], card);
+        return;
+      }
+      if (card.wheel) {
+        p.hand.splice(selectedIndices[0], 1);
+        p.usedThisTurn = (p.usedThisTurn || 0) + 1;
+        selectedIndices = [];
+        executeAttackOrUtility(myIdx, card, gameState.targetIdx);
+        return;
+      }
       p.mp -= (card.mp || 0);
       p.hand.splice(selectedIndices[0], 1);
       p.usedThisTurn = (p.usedThisTurn || 0) + 1;
@@ -1984,6 +2133,246 @@
       setDefenseSummary(null);
     };
 
+    if (card.convert) {
+      SFX.heal();
+      const mode = card._convertMode || (p.hp > 25 && p.mp < 5 ? "hp2mp" : "mp2hp");
+      const rawAmt = card._convertAmt || (mode === "hp2mp" ? Math.min(10, Math.max(0, p.hp - 1)) : Math.min(5, p.mp));
+      let actualAmt = 0;
+      let summaryText = "轉換 0";
+      if (mode === "hp2mp") {
+        actualAmt = Math.max(0, Math.min(rawAmt, p.hp - 1));
+        p.hp -= actualAmt;
+        p.mp += actualAmt;
+        summaryText = `HP-${actualAmt} ➜ MP+${actualAmt}`;
+        pushLog(`⚗️ ${p.name} 使用「${card.name}」，將 ${actualAmt} 點 HP 轉換為 MP（HP ${p.hp}・MP ${p.mp}）！`);
+      } else {
+        actualAmt = Math.max(0, Math.min(rawAmt, p.mp));
+        p.mp -= actualAmt;
+        p.hp += actualAmt;
+        summaryText = `MP-${actualAmt} ➜ HP+${actualAmt}`;
+        pushLog(`⚗️ ${p.name} 使用「${card.name}」，將 ${actualAmt} 點 MP 轉換為 HP（HP ${p.hp}・MP ${p.mp}）！`);
+      }
+      advanceTurn(); renderAll();
+      showUtilityInSlot(summaryText);
+      broadcastGameSync(); maybeRunAITurn();
+      return;
+    }
+
+    if (card.wheel) {
+      const usedCount = card.uses || 0;
+      const denom = Math.max(1, 6 - usedCount);
+      const roll = Math.floor(Math.random() * denom);
+      if (roll === 0) {
+        SFX.attack();
+        p.hp = Math.max(0, p.hp - 50);
+        if (p.hp <= 0) p.alive = false;
+        card.uses = 0;
+        pushLog(`🎡💥 ${p.name} 轉動「${card.name}」（1/${denom}）命中了！受到 50 點傷害（剩餘 HP ${p.hp}）！`);
+        showUtilityInSlot(`1/${denom} 命中 -50 HP`);
+        if (!checkVictory()) advanceTurn();
+        renderAll(); broadcastGameSync(); maybeRunAITurn();
+      } else {
+        SFX.heal();
+        card.uses = usedCount + 1;
+        const nextDenom = Math.max(1, 6 - card.uses);
+        pushLog(`🎡✨ ${p.name} 轉動「${card.name}」（1/${denom}）安全過關！目前累積 ${card.uses} 次（下次 1/${nextDenom}）。`);
+        showUtilityInSlot(`安全！累計 ${card.uses} 次`);
+        if (!p.isAI && !(isOnlineMatch && !isHost)) {
+          openWheelPassModal(attackerIdx, card);
+        } else {
+          const others = gameState.players.map((pl, idx) => ({ pl, idx })).filter(x => x.pl.alive && x.idx !== attackerIdx && x.pl.hand.length < 24);
+          if (others.length > 0) {
+            const target = others[Math.floor(Math.random() * others.length)];
+            target.pl.hand.push(card);
+            pushLog(`🎡 ${p.name} 將「${card.name}」交給了 ${target.pl.name}！`);
+          } else if (p.hand.length < 24) {
+            p.hand.push(card);
+            pushLog(`🎡 ${p.name} 選擇繼續保留「${card.name}」。`);
+          }
+          advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
+        }
+      }
+      return;
+    }
+
+    if (card.forbiddenHammer) {
+      SFX.attack();
+      const aliveWithBasin = gameState.players
+        .map((pl, idx) => ({ pl, idx }))
+        .filter(x => x.pl.alive && x.pl.hand.some(c => c.forbiddenBasin));
+      const aliveAll = gameState.players
+        .map((pl, idx) => ({ pl, idx }))
+        .filter(x => x.pl.alive);
+      let chosen = null;
+      let hammerPower = card.power || 30;
+      let hitBasin = false;
+      if (aliveWithBasin.length > 0) {
+        chosen = aliveWithBasin[Math.floor(Math.random() * aliveWithBasin.length)];
+        hammerPower = 99;
+        hitBasin = true;
+      } else if (aliveAll.length > 0) {
+        chosen = aliveAll[Math.floor(Math.random() * aliveAll.length)];
+      }
+      if (chosen) {
+        const defIdx = chosen.idx;
+        gameState.defenderIdx = defIdx;
+        gameState.pendingAttack = {
+          attackerIdx, card, power: hammerPower,
+          elem: "light", pierce: false,
+          instakill: 0, poison: 0,
+          hitChance: undefined, bind: 0,
+          burn: 0, slow: 0, flash: 0,
+          lifesteal: false, lifestealLowHp: 0,
+          defendableLight: false
+        };
+        gameState.phase = "defense";
+        selectedIndices = [];
+        if (hitBasin) {
+          pushLog(`🔨🛁 禁忌共鳴！${p.name} 的「${card.name}」鎖定持有【禁忌之盆】的 ${chosen.pl.name}，傷害改為 99 點光傷害（不可用一般防具防禦）！`);
+        } else {
+          pushLog(`🔨 ${p.name} 打出「${card.name}」，隨機命中 ${chosen.pl.name}（${hammerPower} 點光傷害，不可用一般防具防禦）！`);
+        }
+        renderAll(); broadcastGameSync(); maybeRunAITurn();
+      }
+      return;
+    }
+
+    if (card.fateRope) {
+      const effects = [
+        { key: "warm", name: "暖流", text: "+50HP" },
+        { key: "thor", name: "雷神之錘", text: "隨機挑選一名玩家（含自己），受到50滴光屬性傷害" },
+        { key: "hades", name: "冥神鐮刀", text: "所有敵方成員（不含自己）75%受到50滴闇屬性傷害" },
+        { key: "yellow_river", name: "黃河之水天上來", text: "+50mp" },
+        { key: "gold", name: "千金散盡還復來", text: "所有人的金錢全數轉移至自己手中" },
+        { key: "fever", name: "發燒", text: "使每個人都染病／疾病惡化一階（感冒→發燒→地獄病→天國病）" },
+        { key: "jesus", name: "耶穌的神明廳", text: "所有人神器換新（所有神器重新抽一次）" },
+        { key: "no_court", name: "春宵苦短日高起，從此君王不早朝", text: "3回合無法攻擊（如受到傷害可以防禦）" }
+      ];
+      const pick = effects[Math.floor(Math.random() * effects.length)];
+      const bannerText = `命運繩—${pick.name}，${pick.text}`;
+
+      isResolving = true;
+      showUtilityInSlot(bannerText);
+      pushLog(`🪢 ${bannerText}`);
+      const toastEl = $("arena-log-toast");
+      if (toastEl) {
+        toastEl.textContent = bannerText;
+        toastEl.classList.add("warn");
+      }
+
+      setTimeout(() => {
+        if (!gameState) { isResolving = false; return; }
+        if (pick.key === "warm") {
+          SFX.heal();
+          p.hp += 50;
+          pushLog(`💖 ${p.name} 回復了 50 點 HP（目前 HP ${p.hp}）！`);
+        } else if (pick.key === "thor") {
+          SFX.attack();
+          const aliveAll = gameState.players.map((pl, idx) => ({ pl, idx })).filter(x => x.pl.alive);
+          const chosen = aliveAll[Math.floor(Math.random() * aliveAll.length)];
+          if (chosen) {
+            if (chosen.idx === attackerIdx) {
+              chosen.pl.hp = Math.max(0, chosen.pl.hp - 50);
+              if (chosen.pl.hp <= 0) chosen.pl.alive = false;
+              pushLog(`⚡ ${chosen.pl.name} 的「雷神之錘」打中自己，無法防禦，直接受到 50 點光屬性傷害（剩餘 HP ${chosen.pl.hp}）！`);
+            } else {
+              gameState.defenderIdx = chosen.idx;
+              gameState.pendingAttack = {
+                attackerIdx,
+                card: { ...card, name: `命運繩—雷神之錘`, elem: "light", power: 50, icon: "⚡" },
+                power: 50,
+                elem: "light",
+                pierce: false,
+                instakill: 0,
+                poison: 0,
+                hitChance: undefined,
+                bind: 0,
+                burn: 0,
+                slow: 0,
+                flash: 0,
+                lifesteal: false,
+                lifestealLowHp: 0,
+                defendableLight: false
+              };
+              gameState.phase = "defense";
+              selectedIndices = [];
+              isResolving = false;
+              pushLog(`⚡ ${p.name} 的「雷神之錘」命中 ${chosen.pl.name}！僅能使用可抵擋光屬性的手段抵擋。`);
+              renderAll(); broadcastGameSync(); maybeRunAITurn();
+              return;
+            }
+          }
+        } else if (pick.key === "hades") {
+          SFX.attack();
+          gameState.players.forEach((pl, idx) => {
+            if (!pl.alive || idx === attackerIdx) return;
+            if (Math.random() < 0.75) {
+              pl.hp = Math.max(0, pl.hp - 50);
+              pl.hp = 0; // 暗屬性造成傷害立即死亡規則
+              pl.alive = false;
+              pushLog(`💀 冥神鐮刀命中 ${pl.name}！受到 50 點闇屬性傷害立即死亡！`);
+            } else {
+              pushLog(`💨 冥神鐮刀未能命中 ${pl.name}。`);
+            }
+          });
+        } else if (pick.key === "yellow_river") {
+          SFX.heal();
+          p.mp += 50;
+          pushLog(`🌊 ${p.name} 回復了 50 點 MP（目前 MP ${p.mp}）！`);
+        } else if (pick.key === "gold") {
+          SFX.heal();
+          pushLog(`💰 ${p.name} 發動「千金散盡還復來」！所有人的金錢全數轉移至 ${p.name} 手中（目前對戰尚未啟用金錢系統）。`);
+        } else if (pick.key === "fever") {
+          SFX.attack();
+          gameState.players.forEach(pl => {
+            if (pl.alive) inflictDisease(pl);
+          });
+        } else if (pick.key === "jesus") {
+          SFX.heal();
+          gameState.players.forEach(pl => {
+            if (!pl.alive) return;
+            const cnt = pl.hand.length;
+            pl.hand = [];
+            for (let i = 0; i < cnt; i++) pl.hand.push(drawRandomCard());
+          });
+          pushLog(`✨ 耶穌的神明廳降臨！所有存活神明的手牌神器已全部重新抽取！`);
+        } else if (pick.key === "no_court") {
+          SFX.attack();
+          p.noAttack = 3;
+          pushLog(`🛏️ ${p.name} 陷入【不早朝】狀態，接下來 3 回合無法攻擊（受到傷害仍可防禦）！`);
+        }
+
+        isResolving = false;
+        if (!checkVictory()) advanceTurn();
+        renderAll(); broadcastGameSync(); maybeRunAITurn();
+      }, 3000);
+      return;
+    }
+
+    if (card.chanceRope) {
+      SFX.heal();
+      const others = gameState.players
+        .map((pl, idx) => ({ pl, idx }))
+        .filter(x => x.pl.alive && x.idx !== attackerIdx);
+      if (others.length === 0) {
+        pushLog(`🎗️ ${p.name} 使用「${card.name}」，但場上沒有其他存活玩家可互換！`);
+        showUtilityInSlot("無目標可互換");
+      } else {
+        const chosen = others[Math.floor(Math.random() * others.length)];
+        const target = chosen.pl;
+        const myOldHp = p.hp;
+        const myOldMp = p.mp;
+        p.hp = target.hp;
+        p.mp = target.mp;
+        target.hp = myOldHp;
+        target.mp = myOldMp;
+        pushLog(`🎗️ 命運互換！${p.name} 使用「${card.name}」，與 ${target.name} 互換了 HP 與 MP（${p.name}：HP ${p.hp}・MP ${p.mp} ／ ${target.name}：HP ${target.hp}・MP ${target.mp}）！`);
+        showUtilityInSlot(`與 ${target.name} 互換 HP/MP`);
+      }
+      advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
+      return;
+    }
+
     if (card.type === "direct") {
       SFX.attack();
       const target = gameState.players[(targetIdx >= 0 && gameState.players[targetIdx]?.alive) ? targetIdx : findNextAlive(attackerIdx, p.team)];
@@ -2021,10 +2410,11 @@
         p.doom = (p.doom || 0) + card.doom;
         pushLog(`🪦 ${p.name} 施放「${card.name}」，獲得【毀滅】狀態（無屬性傷害 ×1.5，持續 ${p.doom} 回合）！`);
       } else if (card.cleanseAll) {
-        p.poison = 0; p.bind = 0; p.burns = []; p.slow = 0; p.flash = 0;
+        p.poison = 0; p.bind = 0; p.burns = []; p.slow = 0; p.flash = 0; p.disease = 0;
         pushLog(`✂️ ${p.name} 施放「${card.name}」，消除所有負面狀態！`);
       } else if (card.cleanseOne) {
-        if (p.poison > 0) p.poison = 0;
+        if (p.disease > 0) p.disease = 0;
+        else if (p.poison > 0) p.poison = 0;
         else if (p.bind > 0) p.bind = 0;
         else if (p.burns && p.burns.length > 0) p.burns.pop();
         else if (p.slow > 0) p.slow = 0;
@@ -2040,41 +2430,6 @@
       const bLabel = card.doom ? `毀滅 ${card.doom} 回合` : card.cleanseAll ? "全淨化" : card.cleanseOne ? "淨化" : card.shield ? `護盾 +${card.shield}` : card.draw ? `抽 ${card.draw} 張` : (card.id === "U01" ? "攻 +5" : (card.atkBuff ? `攻 +${card.atkBuff}` : "增益"));
       showUtilityInSlot(bLabel);
       broadcastGameSync(); maybeRunAITurn();
-      return;
-    }
-    if (card.type === "heal") {
-      SFX.heal();
-      if (card.heal) p.hp += card.heal;
-      if (card.mpGain) p.mp += card.mpGain;
-      pushLog(`✨ ${p.name} 使用「${card.name}」，回復${card.heal ? ` ${card.heal} HP` : ""}${card.mpGain ? ` ${card.mpGain} MP` : ""}！`);
-      advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
-      return;
-    }
-    if (card.type === "buff") {
-      SFX.heal();
-      if (card.id === "U01") p.buffAtk += 5;
-      if (card.atkBuff) p.buffAtk += card.atkBuff;
-      if (card.shield) p.shield += card.shield;
-      if (card.doom) {
-        p.doom = (p.doom || 0) + card.doom;
-        pushLog(`🪦 ${p.name} 施放「${card.name}」，獲得【毀滅】狀態（無屬性傷害 ×1.5，持續 ${p.doom} 回合）！`);
-      } else if (card.cleanseAll) {
-        p.poison = 0; p.bind = 0; p.burns = []; p.slow = 0; p.flash = 0;
-        pushLog(`✂️ ${p.name} 施放「${card.name}」，消除所有負面狀態！`);
-      } else if (card.cleanseOne) {
-        if (p.poison > 0) p.poison = 0;
-        else if (p.bind > 0) p.bind = 0;
-        else if (p.burns && p.burns.length > 0) p.burns.pop();
-        else if (p.slow > 0) p.slow = 0;
-        else if (p.flash > 0) p.flash = 0;
-        pushLog(`🪞 ${p.name} 施放「${card.name}」，消除一個負面狀態！`);
-      } else {
-        pushLog(`🌟 ${p.name} 施放「${card.name}」，獲得增益效果！`);
-      }
-      if (card.draw) {
-        for (let i = 0; i < card.draw; i++) if (p.hand.length < 24) p.hand.push(drawRandomCard());
-      }
-      advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
       return;
     }
 
@@ -2094,7 +2449,8 @@
       instakill: card.instakill || 0, poison: card.poison || 0,
       hitChance: card.hitChance, bind: card.bind || 0,
       burn: card.burn || 0, slow: card.slow || 0, flash: card.flash || 0,
-      lifesteal: !!card.lifesteal, lifestealLowHp: card.lifestealLowHp || 0
+      lifesteal: !!card.lifesteal, lifestealLowHp: card.lifestealLowHp || 0,
+      defendableLight: !!card.defendableLight
     };
     gameState.phase = "defense";
     selectedIndices = [];
@@ -2132,7 +2488,13 @@
     setTimeout(() => {
       if (!gameState || gameState.phase === "gameover" || isResolving) return;
       if (gameState.phase === "attack") {
-        const playable = actor.hand.map((c, idx) => ({ c, idx })).filter(x => x.c.type !== "defense" && (x.c.mp || 0) <= actor.mp && !(actor.slow > 0 && x.c.type === "attack"));
+        const playable = actor.hand.map((c, idx) => ({ c, idx })).filter(x =>
+          x.c.type !== "defense" &&
+          !x.c.forbiddenBasin &&
+          (x.c.mp || 0) <= actor.mp &&
+          !(actor.slow > 0 && x.c.type === "attack") &&
+          !(actor.noAttack > 0 && (x.c.type === "attack" || x.c.type === "direct"))
+        );
         const utilPick = playable.find(x => x.c.type === "heal" && actor.hp <= 18);
         const atkPick = playable.find(x => x.c.type === "attack" || x.c.type === "direct");
         const pick = utilPick || atkPick || null;
@@ -2152,9 +2514,10 @@
         const defs = [];
         const maxPick = actor.flash > 0 ? 1 : 2;
         const atkElem = gameState.pendingAttack?.elem || "none";
+        const defLight = !!gameState.pendingAttack?.defendableLight;
         for (let i = actor.hand.length - 1; i >= 0; i--) {
           const c = actor.hand[i];
-          if (c.type === "defense" && canDefendElement(atkElem, c) && (c.mp || 0) <= actor.mp && defs.length < maxPick) {
+          if (c.type === "defense" && canDefendElement(atkElem, c, defLight) && (c.mp || 0) <= actor.mp && defs.length < maxPick) {
             actor.mp -= (c.mp || 0);
             defs.push(actor.hand.splice(i, 1)[0]);
           }
@@ -2194,12 +2557,13 @@
       return;
     }
     const atkElem = gameState.pendingAttack?.elem || "none";
+    const defLight = !!gameState.pendingAttack?.defendableLight;
     let sumDef = 0;
     const elems = [];
     let spTag = "";
     picked.forEach(c => {
       elems.push(c.elem || "none");
-      if (canDefendElement(atkElem, c)) sumDef += (c.def || 0);
+      if (canDefendElement(atkElem, c, defLight)) sumDef += (c.def || 0);
       if (c.immuneAll) spTag = "完全免疫";
       else if (c.absorb) spTag = "吸收";
     });
@@ -2216,13 +2580,13 @@
     $("turn-indicator").textContent = `第 ${gameState.turn} 回合`;
     $("phase-banner").textContent =
       gameState.phase === "attack" ? `攻擊階段：${active?.name || ""}` :
-      gameState.phase === "defense" ? `防守階段：${defender?.name || ""}${gameState.pendingAttack?.elem === "light" ? "（光屬性不可防）" : ""}` :
+      gameState.phase === "defense" ? `防守階段：${defender?.name || ""}${(gameState.pendingAttack?.elem === "light" && !gameState.pendingAttack?.defendableLight) ? "（光屬性不可防）" : ""}` :
       "神戰終局";
 
     const toastEl = $("arena-log-toast");
     if (gameState.phase === "defense" && gameState.pendingAttack) {
       const atk = gameState.pendingAttack;
-      if (atk.elem === "light") {
+      if (atk.elem === "light" && !atk.defendableLight) {
         toastEl.textContent = "⚠️ 警告：光屬性無法被一般防具防禦（僅神界墨筆 / 黃沙掩舊碑可應對）！";
         toastEl.classList.add("warn");
       } else if (atk.elem === "dark") {
@@ -2276,6 +2640,7 @@
     const isMyDefense = gameState.phase === "defense" && gameState.defenderIdx === myIdx;
     const isMyAttack = gameState.phase === "attack" && gameState.activeIdx === myIdx;
     const curAtkElem = gameState.pendingAttack?.elem || "none";
+    const curDefLight = !!gameState.pendingAttack?.defendableLight;
 
     for (let slotIdx = 0; slotIdx < 8; slotIdx++) {
       const idx = start + slotIdx;
@@ -2289,21 +2654,21 @@
       const em = ELEM_META[card.elem] || ELEM_META.none;
       const isSelected = selectedIndices.includes(idx);
       let unusable = false;
-      if (isMyDefense) unusable = card.type !== "defense" || (card.mp || 0) > me.mp || !canDefendElement(curAtkElem, card);
-      else if (isMyAttack) unusable = card.type === "defense" || (card.mp || 0) > me.mp || (me.slow > 0 && card.type === "attack");
+      if (isMyDefense) unusable = card.type !== "defense" || (card.mp || 0) > me.mp || !canDefendElement(curAtkElem, card, curDefLight);
+      else if (isMyAttack) unusable = card.type === "defense" || card.forbiddenBasin || (card.mp || 0) > me.mp || (me.slow > 0 && card.type === "attack") || (me.noAttack > 0 && (card.type === "attack" || card.type === "direct"));
       else unusable = true;
 
       let catClass = "cat-weapon";
       if (card.type === "attack" || card.type === "direct") catClass = card.instakill || card.poison ? "cat-disaster" : (card.id.startsWith("N") ? "cat-miracle" : "cat-weapon");
       else if (card.type === "defense") catClass = card.id.startsWith("S") || card.absorb || card.immuneAll ? "cat-accessory" : "cat-armor";
       else if (card.type === "heal") catClass = "cat-relic";
-      else if (card.type === "buff") catClass = card.id === "U06" ? "cat-accessory" : "cat-miracle";
+      else if (card.type === "buff") catClass = (card.id === "U06" || card.forbiddenBasin) ? "cat-accessory" : "cat-miracle";
 
       let effectText = "";
-      if (card.type === "attack" || card.type === "direct") effectText = `攻${card.power}${card.poison ? "・毒" : card.bind ? "・束" : card.burn ? "・灼" : card.slow ? "・緩" : card.flash ? "・閃" : card.pierce ? "・貫" : ""}`;
+      if (card.type === "attack" || card.type === "direct") effectText = card.forbiddenHammer ? "隨機30光" : `攻${card.power}${card.poison ? "・毒" : card.bind ? "・束" : card.burn ? "・灼" : card.slow ? "・緩" : card.flash ? "・閃" : card.pierce ? "・貫" : ""}`;
       else if (card.type === "defense") effectText = card.absorb ? "吸收" : card.immuneAll ? "免疫" : `防${card.def}${card.ink ? "・消屬" : card.wildReflect ? "・亂彈" : card.reflect ? "・反射" : ""}`;
       else if (card.type === "heal") effectText = `${card.heal ? `回${card.heal}HP` : `回${card.mpGain}MP`}`;
-      else effectText = `${card.doom ? "毀滅×1.5" : card.cleanseAll ? "全淨化" : card.cleanseOne ? "淨化" : card.shield ? `盾+${card.shield}` : card.draw ? `抽${card.draw}張` : "增益"}`;
+      else effectText = `${card.forbiddenBasin ? "必中99傷" : card.fateRope ? "隨機8效" : card.chanceRope ? "互換HP/MP" : card.wheel ? `運氣(${card.uses || 0}/6)` : card.convert ? "HP↔MP" : card.doom ? "毀滅×1.5" : card.cleanseAll ? "全淨化" : card.cleanseOne ? "淨化" : card.shield ? `盾+${card.shield}` : card.draw ? `抽${card.draw}張` : "增益"}`;
 
       const tile = document.createElement("div");
       tile.className = `card-tile ${catClass} ${isSelected ? "selected" : ""} ${unusable ? "disabled" : ""}`;
@@ -2332,8 +2697,10 @@
         SFX.click();
         if (unusable) {
           if (!isMyAttack && !isMyDefense) showToast("尚未輪到你行動！");
+          else if (isMyAttack && card.forbiddenBasin) showToast("「禁忌之盆」為被動雜物，無法主動打出！");
+          else if (isMyAttack && me.noAttack > 0 && (card.type === "attack" || card.type === "direct")) showToast("處於【不早朝】狀態，3 回合內無法攻擊！");
           else if (isMyDefense && card.type !== "defense") showToast("防禦階段只能選取防具牌！");
-          else if (isMyDefense && !canDefendElement(curAtkElem, card)) {
+          else if (isMyDefense && !canDefendElement(curAtkElem, card, curDefLight)) {
             const req = COUNTER_DEF_ELEM[curAtkElem];
             if (curAtkElem === "light") showToast("光屬性無法被一般防具防禦！");
             else if (req) showToast(`無效防禦！需使用【${ELEM_META[req].label}屬性】防具防禦！`);
@@ -2442,7 +2809,8 @@
       if (!p || !p.alive) return;
       if (data.action === "PLAY_ATTACK" && gameState.phase === "attack" && gameState.activeIdx === pIdx) {
         const card = p.hand[data.cardIdx];
-        if (!card || card.type === "defense" || (card.mp || 0) > p.mp) return;
+        if (!card || card.type === "defense" || card.forbiddenBasin || (card.mp || 0) > p.mp) return;
+        if (p.noAttack > 0 && (card.type === "attack" || card.type === "direct")) return;
         p.mp -= (card.mp || 0);
         p.hand.splice(data.cardIdx, 1);
         p.usedThisTurn = (p.usedThisTurn || 0) + 1;
@@ -2599,7 +2967,9 @@
 
   $("btn-open-status").onclick = () => {
     SFX.click(); if (!gameState) return;
-    $("status-list-body").innerHTML = gameState.players.map(p => `
+    $("status-list-body").innerHTML = gameState.players.map(p => {
+      const dm = p.disease ? DISEASE_META[p.disease] : null;
+      return `
       <div class="player-status-card ${!p.alive ? "dead" : ""}">
         <div style="display:flex;justify-content:space-between;font-weight:700;">
           <span>${p.name} ${p.isAI ? "(AI)" : ""} ・陣營 ${p.team + 1}</span>
@@ -2614,10 +2984,11 @@
           <div class="bar-bg"><div class="bar-mp" style="width:${Math.min(100, (p.mp / 15) * 100)}%"></div></div>
         </div>
         <div style="font-size:11px;color:var(--text-muted);">
-          手牌 ${p.hand.length}・護盾 ${p.shield}${p.buffAtk ? `・攻+${p.buffAtk}` : ""}${p.doom ? `・🪦毀滅${p.doom}` : ""}${p.poison ? `・☠️毒${p.poison}` : ""}${p.bind ? `・🪢束${p.bind}` : ""}${p.burns?.length ? `・🔥灼${p.burns.length}` : ""}${p.slow ? `・💧緩${p.slow}` : ""}${p.flash ? `・✨閃${p.flash}` : ""}
+          手牌 ${p.hand.length}・護盾 ${p.shield}${p.buffAtk ? `・攻+${p.buffAtk}` : ""}${p.doom ? `・🪦毀滅${p.doom}` : ""}${p.poison ? `・☠️毒${p.poison}` : ""}${dm ? `・${dm.icon}${dm.name}` : ""}${p.noAttack ? `・🛏️不早朝${p.noAttack}` : ""}${p.bind ? `・🪢束${p.bind}` : ""}${p.burns?.length ? `・🔥灼${p.burns.length}` : ""}${p.slow ? `・💧緩${p.slow}` : ""}${p.flash ? `・✨閃${p.flash}` : ""}
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
     openModal("modal-status");
   };
   $("btn-open-menu").onclick = () => {
@@ -2773,12 +3144,131 @@
   $("btn-over-home").onclick = () => { closeModal("modal-gameover"); switchScreen("screen-home"); };
   document.querySelectorAll(".modal-close").forEach(btn => { btn.onclick = () => closeModal(btn.dataset.close); });
 
+  function updateConvertModalUI() {
+    if (!pendingConvert || !gameState) return;
+    const p = gameState.players[pendingConvert.playerIdx];
+    const isHp2Mp = pendingConvert.mode === "hp2mp";
+    const maxVal = isHp2Mp ? Math.max(0, p.hp - 1) : Math.max(0, p.mp);
+    $("convert-current-info").textContent = `目前狀態：HP ${p.hp}・MP ${p.mp}`;
+    $("btn-conv-hp2mp").classList.toggle("active", isHp2Mp);
+    $("btn-conv-mp2hp").classList.toggle("active", !isHp2Mp);
+    $("convert-label").textContent = isHp2Mp ? "HP 轉 MP 數量" : "MP 轉 HP 數量";
+    $("convert-max-hint").textContent = `上限 ${maxVal}`;
+    const rangeEl = $("convert-range");
+    const numEl = $("convert-num-input");
+    rangeEl.max = Math.max(1, maxVal);
+    rangeEl.disabled = maxVal <= 0;
+    numEl.max = Math.max(1, maxVal);
+    numEl.disabled = maxVal <= 0;
+    let curVal = parseInt(numEl.value, 10) || 1;
+    if (maxVal <= 0) curVal = 0;
+    else curVal = Math.max(1, Math.min(curVal, maxVal));
+    rangeEl.value = curVal;
+    numEl.value = curVal;
+    $("convert-preview").textContent = isHp2Mp
+      ? `(${curVal} HP → ${curVal} MP)`
+      : `(${curVal} MP → ${curVal} HP)`;
+    $("btn-convert-confirm").disabled = maxVal <= 0;
+  }
+
+  function openConvertModal(playerIdx, cardIdx, card) {
+    pendingConvert = { playerIdx, cardIdx, card, mode: "hp2mp" };
+    $("convert-num-input").value = 1;
+    updateConvertModalUI();
+    openModal("modal-convert");
+  }
+
+  $("btn-conv-hp2mp").onclick = () => {
+    if (!pendingConvert) return;
+    pendingConvert.mode = "hp2mp";
+    updateConvertModalUI();
+  };
+  $("btn-conv-mp2hp").onclick = () => {
+    if (!pendingConvert) return;
+    pendingConvert.mode = "mp2hp";
+    updateConvertModalUI();
+  };
+  $("convert-range").oninput = (e) => {
+    $("convert-num-input").value = e.target.value;
+    updateConvertModalUI();
+  };
+  $("convert-num-input").oninput = (e) => {
+    $("convert-range").value = e.target.value;
+    updateConvertModalUI();
+  };
+  $("btn-convert-cancel").onclick = () => {
+    pendingConvert = null;
+    closeModal("modal-convert");
+  };
+  $("btn-convert-confirm").onclick = () => {
+    if (!pendingConvert || !gameState) return;
+    const { playerIdx, cardIdx, card, mode } = pendingConvert;
+    const amt = parseInt($("convert-num-input").value, 10) || 0;
+    if (amt <= 0) { showToast("請輸入大於 0 的轉換數量"); return; }
+    const p = gameState.players[playerIdx];
+    p.hand.splice(cardIdx, 1);
+    p.usedThisTurn = (p.usedThisTurn || 0) + 1;
+    selectedIndices = [];
+    pendingConvert = null;
+    closeModal("modal-convert");
+    executeAttackOrUtility(playerIdx, { ...card, _convertMode: mode, _convertAmt: amt }, gameState.targetIdx);
+  };
+
+  function openWheelPassModal(playerIdx, card) {
+    pendingWheelPass = { playerIdx, card };
+    const nextDenom = Math.max(1, 6 - (card.uses || 0));
+    $("wheel-pass-info").innerHTML = `已使用 <b>${card.uses}</b> 次（下次命中機率 <b>1/${nextDenom}</b>）。<br>若握在手上，回合結束會受到 <b>${card.uses}</b> 點傷害。請選擇要將「${card.name}」交給誰，或繼續保留：`;
+    const list = $("wheel-pass-targets");
+    list.innerHTML = "";
+    gameState.players.forEach((pl, idx) => {
+      if (!pl.alive || pl.hand.length >= 24) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = idx === playerIdx ? "btn-dark" : "btn-gold";
+      btn.style.padding = "10px";
+      btn.textContent = idx === playerIdx ? `留在自己手上（${pl.name}）` : `交給 ${pl.name}（HP ${pl.hp}）`;
+      btn.onclick = () => {
+        if (!pendingWheelPass || !gameState) return;
+        const { playerIdx: fromIdx, card: wCard } = pendingWheelPass;
+        pl.hand.push(wCard);
+        if (idx === fromIdx) {
+          pushLog(`🎡 ${pl.name} 選擇繼續保留「${wCard.name}」。`);
+        } else {
+          pushLog(`🎡 ${gameState.players[fromIdx].name} 將「${wCard.name}」交給了 ${pl.name}！`);
+        }
+        pendingWheelPass = null;
+        closeModal("modal-wheel-pass");
+        advanceTurn(); renderAll(); broadcastGameSync(); maybeRunAITurn();
+      };
+      list.appendChild(btn);
+    });
+    openModal("modal-wheel-pass");
+  }
+
   const urlRoom = new URLSearchParams(location.search).get("room");
   if (urlRoom && /^\d{6}$/.test(urlRoom)) {
     $("join-code-input").value = urlRoom;
     switchScreen("screen-online");
     document.querySelector('.tab-btn[data-tab="join"]').click();
   }
+
+  // 電腦端快捷鍵：按 * 鍵立即重開當前模式遊戲
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "textarea" || tag === "select") return;
+    if (e.key === "*") {
+      e.preventDefault();
+      if (gameState) {
+        SFX.click();
+        closeModal("modal-menu");
+        closeModal("modal-gameover");
+        closeModal("modal-convert");
+        closeModal("modal-wheel-pass");
+        initGame(gameState.mode, { online: false });
+        showToast("已透過 * 鍵重新開局！");
+      }
+    }
+  });
 })();
 </script>
 </body>
